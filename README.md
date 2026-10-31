@@ -1,10 +1,10 @@
 # pytbl
 
-`pytbl` is a small collection of reusable Python helpers for file formats,
+`pytbl` is a collection of reusable Python helpers for file formats,
 text processing, mathematics, HTTP clients, reporting, logging, Tkinter UI
 components, and type aliases.
 
-The library favors small, composable functions and standard-library types.
+The library favors small, composable functions and standard-library types. It is supposed to save time when implementing fast scripting solutions and help to avoid repetitive tasks.
 
 ## Documentation map
 
