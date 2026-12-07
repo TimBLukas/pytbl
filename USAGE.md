@@ -99,7 +99,7 @@ print(settings.get("database", {}).get("host", "localhost"))
 ```
 
 The matching entry points are available from `filetypes.yamlx`, `filetypes.xmlx`,
-and `filetypes.htmlx`. `filetypes.envx` reads process environment variables;
+`filetypes.htmlx`, and `filetypes.csvx`. `filetypes.envx` reads process environment variables;
 use `temporary({"DEBUG": "1"})` when an override must be scoped:
 
 ```python

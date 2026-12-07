@@ -1,8 +1,14 @@
 from __future__ import annotations
 
 from typing import (
-    Union, Literal, Callable, Awaitable, Coroutine, Any, IO, 
-    TYPE_CHECKING
+    Union,
+    Literal,
+    Callable,
+    Awaitable,
+    Coroutine,
+    Any,
+    IO,
+    TYPE_CHECKING,
 )
 from pathlib import Path
 from os import PathLike as OsPathLike  # Renamed to avoid conflict
@@ -62,12 +68,12 @@ Includes:
     - an open binary or text file object (`IO[bytes]` or `IO[str]`)
 """
 
-type OpenTextMode = Literal['r', 'w', 'a', 'x', 'r+', 'w+', 'a+', 'x+']
+type OpenTextMode = Literal["r", "w", "a", "x", "r+", "w+", "a+", "x+"]
 """
 Valid text‑mode strings for `open()` (e.g., `'r'`, `'w'`, `'a'`, etc.).
 """
 
-type OpenBinaryMode = Literal['rb', 'wb', 'ab', 'xb', 'rb+', 'wb+', 'ab+', 'xb+']
+type OpenBinaryMode = Literal["rb", "wb", "ab", "xb", "rb+", "wb+", "ab+", "xb+"]
 """
 Valid binary‑mode strings for `open()` (e.g., `'rb'`, `'wb'`, etc.).
 """
@@ -310,7 +316,7 @@ Accepts:
     - a string name (which will be used to get or create a logger).
 """
 
-type LogLevel = Literal['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'] | int
+type LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] | int
 """
 A log level as either a string constant or its integer value.
 """

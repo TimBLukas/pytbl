@@ -44,6 +44,7 @@ print(slugify(data["title"]))  # a-useful-example
 | `filetypes.xmlx` | XML parsing, creation, querying, editing, and validation. |
 | `filetypes.htmlx` | HTML parsing, extraction, generation, and updates. |
 | `filetypes.inix` | INI parsing, editing, flattening, and conversion. |
+| `filetypes.csvx` | CSV reading, writing, dialect handling, and row validation. |
 | `filetypes.envx` | Environment variables, `.env` files, typed access, validation, and redaction. |
 | `maths` | Number theory, statistics, algebra, geometry, simulation, and matrix I/O. |
 | `textx` | Case conversion, slugs, wrapping, and lightweight tokenizers. |
