@@ -21,7 +21,7 @@ xml = ["lxml"]
 http = ["requests"]
 templates = ["jinja2", "pyyaml"]
 all = ["pyyaml", "beautifulsoup4", "lxml", "requests", "jinja2"]
-dev = ["pytbl[all]", "pytest"]
+dev = ["pytbl[all]", "pytest", "ruff", "pre-commit"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -33,3 +33,25 @@ where = ["src"]
 testpaths = ["tests", "demo/tests"]
 # The demo app lives at the repository root and is not part of the package.
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import sorting and bugbear. Type-hint modernisation
+# (UP) is left for the code-quality pass.
+select = ["E", "F", "W", "I", "B"]
+ignore = [
+    "E501",  # line length: the formatter handles code; long strings/docstrings are allowed
+    "B905",  # zip(strict=...): adding it would change behaviour of the maths helpers
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Package facades re-export submodules with star imports.
+"__init__.py" = ["F401", "F403", "F405"]
+"src/pytbl/reporting/md.py" = ["F401", "F403"]
+"src/pytbl/reporting/mmd.py" = ["F401", "F403"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pytbl", "demo"]
