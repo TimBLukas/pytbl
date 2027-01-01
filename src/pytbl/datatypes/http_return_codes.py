@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
 
 HTTP_RETURN_CODES = {
     # Information response

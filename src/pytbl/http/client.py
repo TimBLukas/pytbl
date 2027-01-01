@@ -21,11 +21,9 @@ except ImportError as e:
     ) from e
 
 
-from ..datatypes.http_return_codes import HTTP_RETURN_CODES
 from .config import HttpClientConfig
 from .exceptions import (
     ConnectionError,
-    HTTPError,
     RequestError,
     TimeoutError,
     TooManyRedirectsError,

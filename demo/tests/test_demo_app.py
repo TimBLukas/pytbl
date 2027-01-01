@@ -1,6 +1,5 @@
 """Tests for the demo application in the demo/ package."""
 
-import os
 import tempfile
 import unittest
 from pathlib import Path

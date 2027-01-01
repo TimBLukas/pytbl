@@ -4,12 +4,11 @@
 # Absolute imports resolve to the standard library: this package is
 # ``pytbl.logging``, so it does not shadow the stdlib ``logging`` module.
 import logging
-import os
 import sys
 from functools import wraps
 from logging.handlers import RotatingFileHandler, TimedRotatingFileHandler
 from pathlib import Path
-from typing import Any, Callable, Dict, Literal, Optional, Union, overload
+from typing import Any, Callable, Dict, Literal, Optional, Union
 
 # ------------------------------------------
 # Library specific imports

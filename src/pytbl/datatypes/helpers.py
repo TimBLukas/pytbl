@@ -1,19 +1,16 @@
 from __future__ import annotations
 
 from asyncio import Future, Task
-from datetime import date, datetime, time, timedelta, tzinfo
+from datetime import date, datetime, timedelta, tzinfo
 from logging import Logger
-from os import PathLike as OsPathLike  # Renamed to avoid conflict
 from pathlib import Path
 from typing import (
     IO,
-    TYPE_CHECKING,
     Any,
     Awaitable,
     Callable,
     Coroutine,
     Literal,
-    Union,
 )
 
 # ----------------------------------------------------------------------

@@ -5,9 +5,8 @@ import copy
 import os
 import tempfile
 from html import escape
-from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 from urllib.parse import urljoin
 
 # ------------------------------------------

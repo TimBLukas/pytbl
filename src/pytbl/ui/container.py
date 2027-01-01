@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import tkinter as tk
 import tkinter.ttk as ttk
-from typing import Any, Callable, List, NamedTuple, Optional, Tuple
+from typing import Tuple
 
 from .style import _COLORS, get_container_styles
 

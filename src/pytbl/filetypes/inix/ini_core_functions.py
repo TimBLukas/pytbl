@@ -7,10 +7,8 @@
 import configparser
 import copy
 import json
-import time
-from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, Optional, Union, overload
+from typing import Any, Dict, Optional, Union
 
 from ...datatypes import PathLike
 from .._common import file_signature as _file_signature

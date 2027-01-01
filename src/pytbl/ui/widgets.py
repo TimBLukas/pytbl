@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import tkinter as tk
 from tkinter import ttk
-from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
+from typing import Callable, List, Optional, Tuple
 
 from .style import (
     _BODY_FONT,
@@ -387,7 +387,7 @@ def create_step_indicator(parent: tk.Misc, steps: List[str], current: int) -> tt
     if not 0 <= current < len(steps):
         raise ValueError("current must point to an existing step")
     frame = ttk.Frame(parent)
-    for i, step in enumerate(steps):
+    for i, _step in enumerate(steps):
         color = _COLORS["primary"] if i <= current else _COLORS["border"]
         lbl = tk.Label(
             frame,

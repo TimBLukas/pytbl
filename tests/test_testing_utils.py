@@ -1,10 +1,7 @@
 """Tests for the testing utility package."""
 
-import io
 import os
-import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from pytbl.testing import decorators, runner

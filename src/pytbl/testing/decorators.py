@@ -233,7 +233,7 @@ def require_module(module_name: str, reason: Optional[str] = None) -> Callable:
                 __import__(module_name)
             except ImportError:
                 skip_msg = reason or f"Module '{module_name}' not installed"
-                raise SkipTest(skip_msg)
+                raise SkipTest(skip_msg) from None
             return func(*args, **kwargs)
 
         return wrapper

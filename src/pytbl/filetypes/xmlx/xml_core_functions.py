@@ -5,9 +5,8 @@ import copy
 import os
 import tempfile
 import xml.etree.ElementTree as ET
-from collections import defaultdict
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterator, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 from xml.dom.minidom import parseString as parse_minidom_string
 
 # ------------------------------------------
@@ -467,7 +466,7 @@ def merge_xml(
                 # Remove from source dict so we know it was processed
                 del source_children[target_child.tag]
 
-        for tag, child in source_children.items():
+        for child in source_children.values():
             target.append(child)
 
     merge_element(base_root, override_root)

@@ -4,7 +4,7 @@ Provides a dataclass with sensible defaults for timeouts, retries, headers, etc.
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 # ------------------------------------------
 # Standard Library imports

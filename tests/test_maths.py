@@ -1,7 +1,5 @@
 """Tests for the maths package."""
 
-import csv
-import json
 import math
 import random
 import tempfile

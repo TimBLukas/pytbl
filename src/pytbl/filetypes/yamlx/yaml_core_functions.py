@@ -4,10 +4,8 @@
 import copy
 import json
 import os
-import sys
 import tempfile
 import xml.etree.ElementTree as ET
-from functools import wraps
 from pathlib import Path
 from typing import Any, Dict, Optional
 from xml.dom.minidom import parseString as parse_xml_string
@@ -30,7 +28,7 @@ except ImportError:
     YAML_AVAILABLE = False
 
 try:
-    from jinja2 import Environment, FileSystemLoader, Template
+    from jinja2 import Environment, FileSystemLoader
 
     JINJA_AVAILABLE = True
 except ImportError:
@@ -357,7 +355,7 @@ def yaml_template(
     try:
         yaml.safe_load(rendered)
     except yaml.YAMLError as e:
-        raise ValueError(f"Rendered template is not valid YAML: {e}")
+        raise ValueError(f"Rendered template is not valid YAML: {e}") from e
 
     if output_path:
         output_path = _normalize_path(output_path)

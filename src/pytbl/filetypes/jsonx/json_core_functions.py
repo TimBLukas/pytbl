@@ -3,16 +3,13 @@
 # -----------------------------------------------------
 import copy
 import csv
-import io
 import json
 import os
 import tempfile
-import time
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, TextIO, Union, overload
+from typing import Any, Dict, List, Optional, Union
 from xml.dom.minidom import parseString as parse_xml_string
 
 # -----------------------------------------------------
@@ -142,7 +139,9 @@ def _get_nested_value(data: Any, key_path: str) -> Any:
             try:
                 idx = int(part)
             except ValueError:
-                raise KeyError(f"Cannot traverse into non-container: {type(current)}")
+                raise KeyError(
+                    f"Cannot traverse into non-container: {type(current)}"
+                ) from None
             current = current[idx]
         else:
             raise TypeError(f"Cannott traverse into non-container: {type(current)}")
@@ -165,7 +164,7 @@ def _set_nested_value(data: Any, key_path: str, value: Any) -> None:
     parts = key_path.split(".")
     current = data
 
-    for i, part in enumerate(parts[:-1]):
+    for part in parts[:-1]:
         if isinstance(current, dict):
             if part not in current or not isinstance(current[part], (dict, list)):
                 current[part] = {}
@@ -175,7 +174,7 @@ def _set_nested_value(data: Any, key_path: str, value: Any) -> None:
             try:
                 idx = int(part)
             except ValueError:
-                raise KeyError(f"Cannot use non-integer: '{part}' on list")
+                raise KeyError(f"Cannot use non-integer: '{part}' on list") from None
             if idx >= len(current):
                 raise IndexError(f"List Index {idx} out of range")
 
@@ -193,7 +192,7 @@ def _set_nested_value(data: Any, key_path: str, value: Any) -> None:
             idx = int(last)
 
         except ValueError:
-            raise KeyError(f"Cannot use non-integer '{last}' on list")
+            raise KeyError(f"Cannot use non-integer '{last}' on list") from None
         if idx >= len(current):
             raise IndexError(f"List index {idx} out of range")
         current[idx] = value
@@ -216,7 +215,7 @@ def _delete_nested_value(data: Any, key_path: str) -> None:
     parts = key_path.split(".")
     current = data
 
-    for i, part in enumerate(parts[:-1]):
+    for part in parts[:-1]:
         if isinstance(current, dict):
             if part not in current:
                 raise KeyError(f"Key '{part}' not found")
@@ -226,7 +225,7 @@ def _delete_nested_value(data: Any, key_path: str) -> None:
             try:
                 idx = int(part)
             except ValueError:
-                raise KeyError(f"Cannot use non-integer '{part}' on list")
+                raise KeyError(f"Cannot use non-integer '{part}' on list") from None
             current = current[idx]
 
         else:
@@ -239,7 +238,7 @@ def _delete_nested_value(data: Any, key_path: str) -> None:
         try:
             idx = int(last)
         except ValueError:
-            raise KeyError(f"Cannot use non-integer '{last}' on list")
+            raise KeyError(f"Cannot use non-integer '{last}' on list") from None
         del current[idx]
     else:
         raise TypeError(f"Cannot delete value on non-container: {type(current)}")
@@ -533,20 +532,19 @@ def json_to_csv(
         writer = csv.DictWriter(f, fieldnames=sorted(fieldnames))
         writer.writeheader()
 
+        def flatten_row(obj, out, parent=""):
+            for k, v in obj.items():
+                full = f"{parent}.{k}" if parent else k
+                if flatten and isinstance(v, dict):
+                    flatten_row(v, out, full)
+                else:
+                    if isinstance(v, (dict, list)):
+                        v = json.dumps(v)
+                    out[full] = v
+
         for row in rows:
             flat_row = {}
-
-            def flatten_row(obj, parent=""):
-                for k, v in obj.items():
-                    full = f"{parent}.{k}" if parent else k
-                    if flatten and isinstance(v, dict):
-                        flatten_row(v, full)
-                    else:
-                        if isinstance(v, (dict, list)):
-                            v = json.dumps(v)
-                        flat_row[full] = v
-
-            flatten_row(row)
+            flatten_row(row, flat_row)
             writer.writerow(flat_row)
 
 
