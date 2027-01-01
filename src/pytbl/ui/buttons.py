@@ -332,7 +332,7 @@ def _demo() -> None:
     )
     toggle.widget.pack(padx=8, pady=4, fill="x")
 
-    round = create_button(
+    create_button(
         root,
         "Round",
         lambda: print("Round button"),

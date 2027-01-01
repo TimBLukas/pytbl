@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
 from enum import Enum
 
@@ -66,15 +68,16 @@ HTTP_RETURN_CODES = {
     504: "Gateway Timeout",
     505: "HTTP Version not supported",
     506: "Variant also negotiates",
-    507: "Unsufficient storage",
+    507: "Insufficient storage",
     508: "Loop detected",
-    510: "Not detected",
+    510: "Not extended",
     511: "Network Authentication required",
     # Nonstandard codes
     440: "Login Time-out",
     449: "Retry With",
     450: "Blocked by Windows parental control",
-    451: "Redirect",
+    # 451 is also used as a nonstandard Microsoft "Redirect" code, but the
+    # standard "Unavailable for legal reasons" entry above takes precedence.
     # nginx
     444: "No Response",
     494: "Request Header too Large",
@@ -101,15 +104,17 @@ RETRYABLE_STATUS_CODES = [408, 429, 500, 502, 503, 504]
 
 @dataclass
 class HttpStatusCode:
-    coode: int
+    code: int
     msg: str
 
-    def get_return_code(code: int) -> HttpStatusCode:
-        if code in RETURN_CODES.keys():
-            return HttpStatusCode(
-                code,
-                RETURN_CODES.get(code),
-            )
+    @classmethod
+    def get_return_code(cls, code: int) -> HttpStatusCode:
+        """Look up ``code`` in ``HTTP_RETURN_CODES``.
 
-        else:
-            raise ValueError(f"No Return Code found for code {code}")
+        Raises:
+            ValueError: If the code is unknown.
+        """
+        try:
+            return cls(code, HTTP_RETURN_CODES[code])
+        except KeyError:
+            raise ValueError(f"No Return Code found for code {code}") from None
