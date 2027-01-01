@@ -25,7 +25,9 @@ class TestEnvHelpers(unittest.TestCase):
 
     def test_core_access_and_cache(self) -> None:
         dotenv = self.root / ".env"
-        dotenv.write_text("DB_HOST=localhost\nTOKEN=from-file\nEMPTY=\n", encoding="utf-8")
+        dotenv.write_text(
+            "DB_HOST=localhost\nTOKEN=from-file\nEMPTY=\n", encoding="utf-8"
+        )
         envx.reload_env(str(dotenv))
 
         envx.set("DB_HOST", "override")
@@ -140,4 +142,3 @@ class TestEnvHelpers(unittest.TestCase):
         envx.save_env(str(output))
         content = output.read_text(encoding="utf-8")
         self.assertIn('SAVE_ME="hello world"', content)
-

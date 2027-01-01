@@ -37,7 +37,9 @@ def _read_ini_config(path: Path) -> dict[str, Any]:
 
 def _read_toml_config(path: Path) -> dict[str, Any]:
     if tomllib is None:
-        raise ConfigError("TOML support requires Python 3.11+ or tomli to be installed.")
+        raise ConfigError(
+            "TOML support requires Python 3.11+ or tomli to be installed."
+        )
     with path.open("rb") as handle:
         loaded = tomllib.load(handle)
     if not isinstance(loaded, dict):
@@ -94,7 +96,7 @@ def _env_mapping(prefix: str) -> dict[str, Any]:
     for key, value in os.environ.items():
         if not key.startswith(prefix):
             continue
-        normalized = key[len(prefix):].lower().replace("__", ".")
+        normalized = key[len(prefix) :].lower().replace("__", ".")
         values[normalized] = value
     return values
 

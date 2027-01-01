@@ -7,7 +7,6 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-
 Content = Any
 
 
@@ -118,7 +117,9 @@ class ListBlock:
         object.__setattr__(
             self,
             "items",
-            tuple(item if isinstance(item, ListItem) else ListItem(item) for item in items),
+            tuple(
+                item if isinstance(item, ListItem) else ListItem(item) for item in items
+            ),
         )
         object.__setattr__(self, "ordered", ordered)
         object.__setattr__(self, "start", start)
@@ -177,7 +178,10 @@ class Table:
         if not values:
             raise ValueError("records cannot be empty")
         headers = tuple(values[0])
-        return cls(headers, ([record.get(header, "") for header in headers] for record in values))
+        return cls(
+            headers,
+            ([record.get(header, "") for header in headers] for record in values),
+        )
 
 
 @dataclass(frozen=True)
@@ -240,7 +244,14 @@ class Report:
         if isinstance(self.metadata, dict):
             self.metadata = ReportMetadata(**self.metadata)
         if self.metadata is not None:
-            for name in ("title", "subtitle", "author", "date", "description", "version"):
+            for name in (
+                "title",
+                "subtitle",
+                "author",
+                "date",
+                "description",
+                "version",
+            ):
                 if getattr(self, name) is None:
                     setattr(self, name, getattr(self.metadata, name))
         self.components = [
@@ -264,7 +275,9 @@ class Report:
         return self.components
 
     def add(self, component: Content) -> "Report":
-        self.components.append(component if not isinstance(component, str) else Paragraph(component))
+        self.components.append(
+            component if not isinstance(component, str) else Paragraph(component)
+        )
         return self
 
     append = add
@@ -347,20 +360,29 @@ class Report:
         return self.add(RawContent(content, format))
 
     add_raw = raw
+
     def render(self, renderer: Any = None, *, format: str | None = None) -> str:
         if format is not None:
             renderer = format
         if renderer is None:
             from .renderers import MarkdownRenderer
+
             renderer = MarkdownRenderer()
         elif isinstance(renderer, str):
             from .renderers import HtmlRenderer, MarkdownRenderer
-            renderer = HtmlRenderer() if renderer.lower() in {"html", "htm"} else MarkdownRenderer()
+
+            renderer = (
+                HtmlRenderer()
+                if renderer.lower() in {"html", "htm"}
+                else MarkdownRenderer()
+            )
         elif isinstance(renderer, type):
             renderer = renderer()
         return renderer.render(self)
 
-    def render_to_string(self, renderer: Any = None, *, format: str | None = None) -> str:
+    def render_to_string(
+        self, renderer: Any = None, *, format: str | None = None
+    ) -> str:
         return self.render(renderer, format=format)
 
     def write(

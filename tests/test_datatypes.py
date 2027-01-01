@@ -21,7 +21,6 @@ class TestDatatypesPackage(unittest.TestCase):
         self.assertTrue(hasattr(datatypes, "Predicate"))
 
 
-
 class TestHttpReturnCodes(unittest.TestCase):
     """Cover the HTTP status-code table and lookup."""
 

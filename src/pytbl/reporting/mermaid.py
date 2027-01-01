@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from enum import Enum
-import re
 from typing import Iterable
 
 
@@ -82,20 +82,28 @@ class Subgraph:
         if self.id is not None:
             self.id = _identifier(self.id)
 
-    def add_node(self, node: Node | str, label: str | None = None, shape: str = "rect") -> "Subgraph":
+    def add_node(
+        self, node: Node | str, label: str | None = None, shape: str = "rect"
+    ) -> "Subgraph":
         self.nodes.append(node if isinstance(node, Node) else Node(node, label, shape))
         return self
 
     node = add_node
 
-    def add_edge(self, source: str, target: str, label: str | None = None, arrow: str = "-->") -> "Subgraph":
+    def add_edge(
+        self, source: str, target: str, label: str | None = None, arrow: str = "-->"
+    ) -> "Subgraph":
         self.edges.append(Edge(source, target, label, arrow))
         return self
 
     edge = add_edge
 
     def syntax(self, indent: str = "    ") -> list[str]:
-        header = f"subgraph {self.id} [{_label(self.title)}]" if self.id else f"subgraph {_label(self.title)}"
+        header = (
+            f"subgraph {self.id} [{_label(self.title)}]"
+            if self.id
+            else f"subgraph {_label(self.title)}"
+        )
         lines = [header]
         lines.extend(indent + node.syntax() for node in self.nodes)
         lines.extend(indent + edge.syntax() for edge in self.edges)
@@ -139,34 +147,45 @@ class Flowchart(MermaidDiagram):
         edges: Iterable[Edge] = (),
         subgraphs: Iterable[Subgraph] = (),
     ) -> None:
-        direction = direction.value if isinstance(direction, Direction) else str(direction).upper()
+        direction = (
+            direction.value
+            if isinstance(direction, Direction)
+            else str(direction).upper()
+        )
         if direction not in {item.value for item in Direction}:
             raise ValueError("invalid flowchart direction")
         self.direction = direction
         self.nodes = [
-            node if isinstance(node, Node) else Node(node[0], node[1] if len(node) > 1 else None)
-            if isinstance(node, tuple) else Node(node)
+            node
+            if isinstance(node, Node)
+            else Node(node[0], node[1] if len(node) > 1 else None)
+            if isinstance(node, tuple)
+            else Node(node)
             for node in nodes
         ]
-        self.edges = [
-            edge if isinstance(edge, Edge) else Edge(*edge) for edge in edges
-        ]
+        self.edges = [edge if isinstance(edge, Edge) else Edge(*edge) for edge in edges]
         self.subgraphs = list(subgraphs)
 
-    def add_node(self, node: Node | str, label: str | None = None, shape: str = "rect") -> "Flowchart":
+    def add_node(
+        self, node: Node | str, label: str | None = None, shape: str = "rect"
+    ) -> "Flowchart":
         self.nodes.append(node if isinstance(node, Node) else Node(node, label, shape))
         return self
 
     node = add_node
 
-    def add_edge(self, source: str, target: str, label: str | None = None, arrow: str = "-->") -> "Flowchart":
+    def add_edge(
+        self, source: str, target: str, label: str | None = None, arrow: str = "-->"
+    ) -> "Flowchart":
         self.edges.append(Edge(source, target, label, arrow))
         return self
 
     edge = add_edge
 
     def add_subgraph(self, subgraph: Subgraph | str, **kwargs: object) -> Subgraph:
-        value = subgraph if isinstance(subgraph, Subgraph) else Subgraph(subgraph, **kwargs)
+        value = (
+            subgraph if isinstance(subgraph, Subgraph) else Subgraph(subgraph, **kwargs)
+        )
         self.subgraphs.append(value)
         return value
 
@@ -195,10 +214,14 @@ class SequenceMessage:
 class SequenceDiagram(MermaidDiagram):
     diagram_type = "sequenceDiagram"
 
-    def __init__(self, participants: Iterable[str] = (), messages: Iterable[SequenceMessage] = ()) -> None:
+    def __init__(
+        self, participants: Iterable[str] = (), messages: Iterable[SequenceMessage] = ()
+    ) -> None:
         self.participants = list(participants)
         self.messages = [
-            message if isinstance(message, SequenceMessage) else SequenceMessage(*message)
+            message
+            if isinstance(message, SequenceMessage)
+            else SequenceMessage(*message)
             for message in messages
         ]
 
@@ -209,7 +232,9 @@ class SequenceDiagram(MermaidDiagram):
 
     participant = add_participant
 
-    def add_message(self, source: str, target: str, message: str, arrow: str = "->>") -> "SequenceDiagram":
+    def add_message(
+        self, source: str, target: str, message: str, arrow: str = "->>"
+    ) -> "SequenceDiagram":
         self.messages.append(SequenceMessage(source, target, message, arrow))
         return self
 
@@ -240,9 +265,13 @@ class ClassDefinition:
 class ClassDiagram(MermaidDiagram):
     diagram_type = "classDiagram"
 
-    def __init__(self, classes: Iterable[ClassDefinition] = (), relationships: Iterable[str] = ()) -> None:
+    def __init__(
+        self, classes: Iterable[ClassDefinition] = (), relationships: Iterable[str] = ()
+    ) -> None:
         self.classes = [
-            value if isinstance(value, ClassDefinition) else ClassDefinition(_identifier(str(value)))
+            value
+            if isinstance(value, ClassDefinition)
+            else ClassDefinition(_identifier(str(value)))
             for value in classes
         ]
         self.relationships = list(relationships)
@@ -254,8 +283,12 @@ class ClassDiagram(MermaidDiagram):
 
     class_def = add_class
 
-    def add_relationship(self, source: str, target: str, relation: str = "-->") -> "ClassDiagram":
-        self.relationships.append(f"{_identifier(source)} {relation} {_identifier(target)}")
+    def add_relationship(
+        self, source: str, target: str, relation: str = "-->"
+    ) -> "ClassDiagram":
+        self.relationships.append(
+            f"{_identifier(source)} {relation} {_identifier(target)}"
+        )
         return self
 
     relationship = add_relationship
@@ -284,10 +317,14 @@ class StateTransition:
 class StateDiagram(MermaidDiagram):
     diagram_type = "stateDiagram-v2"
 
-    def __init__(self, states: Iterable[str] = (), transitions: Iterable[StateTransition] = ()) -> None:
+    def __init__(
+        self, states: Iterable[str] = (), transitions: Iterable[StateTransition] = ()
+    ) -> None:
         self.states = list(states)
         self.transitions = [
-            transition if isinstance(transition, StateTransition) else StateTransition(*transition)
+            transition
+            if isinstance(transition, StateTransition)
+            else StateTransition(*transition)
             for transition in transitions
         ]
 
@@ -297,7 +334,9 @@ class StateDiagram(MermaidDiagram):
 
     state = add_state
 
-    def add_transition(self, source: str, target: str, label: str | None = None) -> "StateDiagram":
+    def add_transition(
+        self, source: str, target: str, label: str | None = None
+    ) -> "StateDiagram":
         self.transitions.append(StateTransition(source, target, label))
         return self
 
@@ -328,8 +367,12 @@ class ERDiagram(MermaidDiagram):
         self.entities: dict[str, list[tuple[str, str]]] = {}
         self.relationships: list[ERRelationship] = []
 
-    def add_entity(self, name: str, attributes: Iterable[tuple[str, str]] = ()) -> "ERDiagram":
-        self.entities[_identifier(name)] = [(str(kind), str(attribute)) for kind, attribute in attributes]
+    def add_entity(
+        self, name: str, attributes: Iterable[tuple[str, str]] = ()
+    ) -> "ERDiagram":
+        self.entities[_identifier(name)] = [
+            (str(kind), str(attribute)) for kind, attribute in attributes
+        ]
         return self
 
     entity = add_entity
@@ -347,11 +390,15 @@ class ERDiagram(MermaidDiagram):
         for name, attributes in self.entities.items():
             if attributes:
                 lines.append(f"    {name} {{")
-                lines.extend(f"        {kind} {attribute}" for kind, attribute in attributes)
+                lines.extend(
+                    f"        {kind} {attribute}" for kind, attribute in attributes
+                )
                 lines.append("    }")
             else:
                 lines.append(f"    {name}")
-        lines.extend(f"    {relationship.syntax()}" for relationship in self.relationships)
+        lines.extend(
+            f"    {relationship.syntax()}" for relationship in self.relationships
+        )
         return "\n".join(lines)
 
 
@@ -371,7 +418,7 @@ class PieChart(MermaidDiagram):
     slice = add_slice
 
     def to_mermaid(self) -> str:
-        lines = ["pie" + (f' title {_label(self.title)}' if self.title else "")]
+        lines = ["pie" + (f" title {_label(self.title)}" if self.title else "")]
         lines.extend(f'    "{_label(label)}" : {value}' for label, value in self.slices)
         return "\n".join(lines)
 

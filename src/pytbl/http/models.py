@@ -101,7 +101,6 @@ class HttpResponse:
 
     request: HttpRequest
 
-
     def json(self, **kwargs) -> Any:
         """
         Parse response body as JSON.
@@ -120,11 +119,7 @@ class HttpResponse:
 
         import json
 
-        return json.loads(
-            self.text,
-            **kwargs
-        )
-
+        return json.loads(self.text, **kwargs)
 
     @property
     def ok(self) -> bool:
@@ -132,7 +127,6 @@ class HttpResponse:
         Returns True if the HTTP status code indicates success.
         """
         return self.status_code < 400
-
 
     def raise_for_status(self) -> None:
         """

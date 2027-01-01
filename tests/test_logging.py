@@ -6,7 +6,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 from pytbl import logging as logging_pkg
 
 
@@ -25,7 +24,9 @@ class TestLoggingHelpers(unittest.TestCase):
 
     def test_logger_creation_and_registry(self) -> None:
         logfile = self.root / "app.log"
-        logger = logging_pkg.get_logger("pytbl.test", console_output=False, log_file=logfile)
+        logger = logging_pkg.get_logger(
+            "pytbl.test", console_output=False, log_file=logfile
+        )
         logger.info("hello")
         for handler in logger.handlers:
             handler.flush()

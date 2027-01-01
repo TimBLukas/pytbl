@@ -11,12 +11,12 @@ Public API:
 from .client import HttpClient
 from .config import HttpClientConfig
 from .exceptions import (
-    HTTPError,
     ConnectionError,
+    HTTPError,
+    HTTPStatusError,
+    RequestError,
     TimeoutError,
     TooManyRedirectsError,
-    RequestError,
-    HTTPStatusError,
     raise_for_status,
 )
 from .models import HttpRequest, HttpResponse

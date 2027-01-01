@@ -38,21 +38,21 @@ Optional dependency:
 """
 
 from .ini_core_functions import (
+    # Availability flag (useful for optional-dependency feature checks)
+    YAML_AVAILABLE,
+    # Transformation
+    flatten_ini,
+    # Value access
+    get_ini_value,
     # Reading
     read_ini,
     read_ini_as_dict,
-    # Writing
-    write_ini,
-    # Value access
-    get_ini_value,
     set_ini_value,
-    # Transformation
-    flatten_ini,
     # Conversion
     to_json,
     to_yaml,
-    # Availability flag (useful for optional-dependency feature checks)
-    YAML_AVAILABLE,
+    # Writing
+    write_ini,
 )
 
 __all__ = [

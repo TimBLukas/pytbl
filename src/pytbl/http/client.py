@@ -8,8 +8,8 @@ Provides an HTTP client built on `requests.Session` with:
 """
 
 import time
-from typing import Any, Dict, List, Optional, Union, Callable
-from urllib.parse import urljoin, urlencode
+from typing import Any, Callable, Dict, List, Optional, Union
+from urllib.parse import urlencode, urljoin
 
 try:
     import requests
@@ -22,26 +22,23 @@ except ImportError as e:
 
 
 from ..datatypes.http_return_codes import HTTP_RETURN_CODES
+from .config import HttpClientConfig
 from .exceptions import (
-    HTTPError,
     ConnectionError,
+    HTTPError,
+    RequestError,
     TimeoutError,
     TooManyRedirectsError,
-    RequestError,
     raise_for_status,
 )
-from .config import HttpClientConfig
 from .models import HttpRequest, HttpResponse
-
 
 # ------------------------------------------------------------------
 # Private helper functions
 # ------------------------------------------------------------------
 
-def _merge_dicts(
-    base: Dict[str, Any],
-    override: Dict[str, Any]
-) -> Dict[str, Any]:
+
+def _merge_dicts(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]:
     """
     Merge two dictionaries.
 
@@ -52,9 +49,7 @@ def _merge_dicts(
     return result
 
 
-def _build_query_params(
-    params: Optional[Union[Dict, List[tuple], str]]
-) -> str:
+def _build_query_params(params: Optional[Union[Dict, List[tuple], str]]) -> str:
     """
     Convert query parameters to URL encoded string.
     """
@@ -67,14 +62,13 @@ def _build_query_params(
     if isinstance(params, (dict, list)):
         return f"?{urlencode(params)}"
 
-    raise TypeError(
-        f"Unsupported query parameter type: {type(params)}"
-    )
+    raise TypeError(f"Unsupported query parameter type: {type(params)}")
 
 
 # ------------------------------------------------------------------
 # HttpClient
 # ------------------------------------------------------------------
+
 
 class HttpClient:
     """
@@ -122,16 +116,10 @@ class HttpClient:
 
         self.base_url = base_url.rstrip("/")
 
-        self.timeout = (
-            timeout
-            if timeout is not None
-            else self.config.timeout
-        )
+        self.timeout = timeout if timeout is not None else self.config.timeout
 
         max_retries = (
-            max_retries
-            if max_retries is not None
-            else self.config.max_retries
+            max_retries if max_retries is not None else self.config.max_retries
         )
 
         backoff = (
@@ -150,19 +138,11 @@ class HttpClient:
                 allowed_methods=self.config.retry_methods,
             )
 
-            adapter = HTTPAdapter(
-                max_retries=retry_strategy
-            )
+            adapter = HTTPAdapter(max_retries=retry_strategy)
 
-            self.session.mount(
-                "http://",
-                adapter
-            )
+            self.session.mount("http://", adapter)
 
-            self.session.mount(
-                "https://",
-                adapter
-            )
+            self.session.mount("https://", adapter)
 
         default_headers = self.config.default_headers.copy()
 
@@ -171,14 +151,9 @@ class HttpClient:
 
         self.session.headers.update(default_headers)
 
-        self._request_hooks: List[
-            Callable[[HttpRequest], None]
-        ] = []
+        self._request_hooks: List[Callable[[HttpRequest], None]] = []
 
-        self._response_hooks: List[
-            Callable[[HttpResponse], None]
-        ] = []
-
+        self._response_hooks: List[Callable[[HttpResponse], None]] = []
 
     # ------------------------------------------------------------------
     # Internal methods
@@ -188,11 +163,7 @@ class HttpClient:
         """
         Join base URL and endpoint path.
         """
-        return urljoin(
-            self.base_url + "/",
-            path.lstrip("/")
-        )
-
+        return urljoin(self.base_url + "/", path.lstrip("/"))
 
     def _build_request(
         self,
@@ -214,10 +185,7 @@ class HttpClient:
         if params:
             full_url += _build_query_params(params)
 
-        final_headers = _merge_dicts(
-            self.session.headers,
-            headers or {}
-        )
+        final_headers = _merge_dicts(self.session.headers, headers or {})
 
         return HttpRequest(
             method=method.upper(),
@@ -232,11 +200,7 @@ class HttpClient:
             allow_redirects=allow_redirects,
         )
 
-
-    def _execute_request(
-        self,
-        request: HttpRequest
-    ) -> HttpResponse:
+    def _execute_request(self, request: HttpRequest) -> HttpResponse:
 
         for hook in self._request_hooks:
             hook(request)
@@ -269,7 +233,6 @@ class HttpClient:
         except requests.exceptions.RequestException as e:
             raise RequestError(str(e)) from e
 
-
         elapsed = time.time() - start_time
 
         http_response = HttpResponse(
@@ -282,81 +245,48 @@ class HttpClient:
             request=request,
         )
 
-
         for hook in self._response_hooks:
             hook(http_response)
-
 
         if self.config.raise_for_status:
             raise_for_status(http_response)
 
-
         return http_response
-
 
     # ------------------------------------------------------------------
     # HTTP methods
     # ------------------------------------------------------------------
 
     def get(self, url: str, **kwargs) -> HttpResponse:
-        return self._execute_request(
-            self._build_request("GET", url, **kwargs)
-        )
-
+        return self._execute_request(self._build_request("GET", url, **kwargs))
 
     def post(self, url: str, **kwargs) -> HttpResponse:
-        return self._execute_request(
-            self._build_request("POST", url, **kwargs)
-        )
-
+        return self._execute_request(self._build_request("POST", url, **kwargs))
 
     def put(self, url: str, **kwargs) -> HttpResponse:
-        return self._execute_request(
-            self._build_request("PUT", url, **kwargs)
-        )
-
+        return self._execute_request(self._build_request("PUT", url, **kwargs))
 
     def patch(self, url: str, **kwargs) -> HttpResponse:
-        return self._execute_request(
-            self._build_request("PATCH", url, **kwargs)
-        )
-
+        return self._execute_request(self._build_request("PATCH", url, **kwargs))
 
     def delete(self, url: str, **kwargs) -> HttpResponse:
-        return self._execute_request(
-            self._build_request("DELETE", url, **kwargs)
-        )
-
+        return self._execute_request(self._build_request("DELETE", url, **kwargs))
 
     def head(self, url: str, **kwargs) -> HttpResponse:
-        return self._execute_request(
-            self._build_request("HEAD", url, **kwargs)
-        )
-
+        return self._execute_request(self._build_request("HEAD", url, **kwargs))
 
     def options(self, url: str, **kwargs) -> HttpResponse:
-        return self._execute_request(
-            self._build_request("OPTIONS", url, **kwargs)
-        )
-
+        return self._execute_request(self._build_request("OPTIONS", url, **kwargs))
 
     # ------------------------------------------------------------------
     # Hooks
     # ------------------------------------------------------------------
 
-    def add_request_hook(
-        self,
-        hook: Callable[[HttpRequest], None]
-    ) -> None:
+    def add_request_hook(self, hook: Callable[[HttpRequest], None]) -> None:
         self._request_hooks.append(hook)
 
-
-    def add_response_hook(
-        self,
-        hook: Callable[[HttpResponse], None]
-    ) -> None:
+    def add_response_hook(self, hook: Callable[[HttpResponse], None]) -> None:
         self._response_hooks.append(hook)
-
 
     # ------------------------------------------------------------------
     # Context manager
@@ -365,15 +295,8 @@ class HttpClient:
     def __enter__(self):
         return self
 
-
-    def __exit__(
-        self,
-        exc_type,
-        exc_value,
-        traceback
-    ):
+    def __exit__(self, exc_type, exc_value, traceback):
         self.close()
-
 
     def close(self) -> None:
         """

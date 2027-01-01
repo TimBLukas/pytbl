@@ -4,18 +4,18 @@
 import copy
 import os
 import tempfile
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Union, Iterator
-from html.parser import HTMLParser
 from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any, Dict, Iterator, List, Optional, Union
 from urllib.parse import urljoin
 
 # ------------------------------------------
 # Library specific imports
 # ------------------------------------------
 from ...datatypes import PathLike
-from .._common import normalize_path as _normalize_path
 from .._common import file_signature as _file_signature
+from .._common import normalize_path as _normalize_path
 
 # ------------------------------------------
 # External Imports (optional)

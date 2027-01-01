@@ -27,21 +27,22 @@ Example:
 """
 
 from __future__ import annotations
+
 import tkinter as tk
 from tkinter import ttk
-from typing import Callable, Optional, List, Any, Tuple, NamedTuple, Dict
+from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
 
 from .style import (
-    get_label_style,
-    get_entry_style,
-    get_card_style,
-    get_progress_style,
-    get_tab_style,
-    _COLORS,
     _BODY_FONT,
-    get_tag_style,
+    _COLORS,
     get_alert_style,
+    get_card_style,
+    get_entry_style,
+    get_label_style,
+    get_progress_style,
     get_sidebar_style,
+    get_tab_style,
+    get_tag_style,
 )
 
 

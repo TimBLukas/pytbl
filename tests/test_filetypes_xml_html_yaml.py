@@ -3,9 +3,9 @@
 import importlib
 import tempfile
 import unittest
-from unittest import mock
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 xmlx = importlib.import_module("pytbl.filetypes.xmlx.xml_core_functions")
 htmlx = importlib.import_module("pytbl.filetypes.htmlx.html_core_functions")
@@ -40,7 +40,10 @@ class TestXmlHelpers(unittest.TestCase):
         other = self.root / "other.xml"
 
         xmlx.write_xml(path, xmlx.create_xml("root", {"item": {"name": "Ada"}}))
-        xmlx.write_xml(other, xmlx.create_xml("root", {"item": {"city": "Paris"}, "extra": "value"}))
+        xmlx.write_xml(
+            other,
+            xmlx.create_xml("root", {"item": {"city": "Paris"}, "extra": "value"}),
+        )
 
         tree = xmlx.read_xml(path, use_cache=False)
         self.assertTrue(xmlx.set_element_text(tree, ".//name", "Grace"))
@@ -67,15 +70,25 @@ class TestHtmlHelpers(unittest.TestCase):
         self.tempdir.cleanup()
 
     def test_generation_helpers(self) -> None:
-        html = htmlx.generate_html("Title", "<p>Hello</p>", style="body { color: red; }")
+        html = htmlx.generate_html(
+            "Title", "<p>Hello</p>", style="body { color: red; }"
+        )
         self.assertIn("<title>Title</title>", html)
         self.assertIn("<p>Hello</p>", html)
         self.assertIn("color: red", html)
 
-        self.assertEqual(htmlx.tag("a", "Click", href="https://example.com", class_="link"), '<a href="https://example.com" class="link">Click</a>')
+        self.assertEqual(
+            htmlx.tag("a", "Click", href="https://example.com", class_="link"),
+            '<a href="https://example.com" class="link">Click</a>',
+        )
         self.assertIn("<th>Name</th>", htmlx.table([["Ada"]], headers=["Name"]))
-        self.assertEqual(htmlx.unordered_list(["A", "B"], class_="items"), '<ul class="items"><li>A</li><li>B</li></ul>')
-        self.assertEqual(htmlx.ordered_list(["A", "B"]), "<ol><li>A</li><li>B</li></ol>")
+        self.assertEqual(
+            htmlx.unordered_list(["A", "B"], class_="items"),
+            '<ul class="items"><li>A</li><li>B</li></ul>',
+        )
+        self.assertEqual(
+            htmlx.ordered_list(["A", "B"]), "<ol><li>A</li><li>B</li></ol>"
+        )
 
         output = self.root / "page.html"
         htmlx.write_html(output, html)
@@ -114,4 +127,3 @@ class TestYamlHelpers(unittest.TestCase):
             yamlx.to_json("config.yaml")
         with self.assertRaises(ImportError):
             yamlx.from_json("config.json")
-

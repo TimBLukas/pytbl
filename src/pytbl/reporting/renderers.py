@@ -209,7 +209,7 @@ class HtmlRenderer:
     def render(self, report: Report) -> str:
         language = report.metadata.language if report.metadata else "en"
         title = report.title or "Report"
-        head = [f'<meta charset="utf-8">', f"<title>{escape_html(title)}</title>"]
+        head = ['<meta charset="utf-8">', f"<title>{escape_html(title)}</title>"]
         if report.description:
             head.append(
                 f'<meta name="description" content="{escape_html(report.description)}">'

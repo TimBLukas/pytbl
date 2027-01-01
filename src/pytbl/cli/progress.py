@@ -32,7 +32,9 @@ class ProgressBar:
         self.current = 0
         self.last_message = ""
 
-    def update(self, current: Optional[int] = None, *, message: Optional[str] = None) -> None:
+    def update(
+        self, current: Optional[int] = None, *, message: Optional[str] = None
+    ) -> None:
         if current is not None:
             self.current = current
         if message is not None:
@@ -68,7 +70,9 @@ class ProgressBar:
             self.stream.write(f"\r{self.prefix}{self.current}{suffix}\n")
         else:
             suffix = f" {final_message}" if final_message else ""
-            self.stream.write(f"\r{self.prefix}[{'#' * self.width}] 100% ({self.total}/{self.total}){suffix}\n")
+            self.stream.write(
+                f"\r{self.prefix}[{'#' * self.width}] 100% ({self.total}/{self.total}){suffix}\n"
+            )
         self.stream.flush()
 
     def __enter__(self) -> "ProgressBar":

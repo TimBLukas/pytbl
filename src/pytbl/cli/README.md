@@ -22,7 +22,9 @@ count_arg = ArgumentSpec(
     default=1,
     help="Number of times to repeat the action.",
 )
-app.add_argument("--count", type=int, default=1, help="Number of times to repeat the action.")
+app.add_argument(
+    "--count", type=int, default=1, help="Number of times to repeat the action."
+)
 
 config = load_config("config.json", defaults={"verbose": False})
 print(colorize("Ready", fg="green", bold=True))

@@ -328,9 +328,9 @@ def _demo():
         inner_content, "Advanced Settings", expanded=False
     )
     settings.pack(fill="x", pady=20)
-    widgets.create_input_field(settings.content_area, placeholder="Enter License Key...").pack(
-        fill="x"
-    )
+    widgets.create_input_field(
+        settings.content_area, placeholder="Enter License Key..."
+    ).pack(fill="x")
 
     root.mainloop()
 

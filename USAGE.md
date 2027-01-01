@@ -120,7 +120,7 @@ from pytbl.maths import mean, primes_up_to
 from pytbl.textx import snake_case, slugify, wrap_text
 
 assert snake_case("Release Candidate") == "release_candidate"
-print(slugify("Café menu"))              # cafe-menu
+print(slugify("Café menu"))  # cafe-menu
 print(wrap_text("A short paragraph.", width=10))
 print(mean([2, 4, 6]))
 print(primes_up_to(20))

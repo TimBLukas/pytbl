@@ -17,14 +17,14 @@ Public API:
 """
 
 from .logging_utils import (
-    logging as _stdlib_logging,
-    get_logger,
-    reconfigure_logger,
-    log_function_call,
-    set_default_logging_config,
-    get_logger_registry,
     clear_logger_registry,
+    get_logger,
+    get_logger_registry,
+    log_function_call,
+    reconfigure_logger,
+    set_default_logging_config,
 )
+from .logging_utils import logging as _stdlib_logging
 
 getLogger = get_logger
 basicConfig = _stdlib_logging.basicConfig
@@ -66,4 +66,3 @@ __all__ = [
 
 __version__ = "0.0.1"
 __author__ = "TBL"
-

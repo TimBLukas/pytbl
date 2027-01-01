@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+import re
+import unicodedata
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import Enum
-import re
-import unicodedata
-from typing import Final, TypeAlias, List
+from typing import Final, List, TypeAlias
 
 TextInput: TypeAlias = str | List[str]
 

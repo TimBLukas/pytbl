@@ -19,14 +19,14 @@ Public API:
 
 from .base import BaseTestCase
 from .decorators import (
-    time_limit,
+    flaky,
+    repeat,
+    require_env,
+    require_module,
     retry,
     skip_if,
     skip_unless,
-    repeat,
-    require_module,
-    require_env,
-    flaky,
+    time_limit,
     timeout,
 )
 
@@ -42,4 +42,3 @@ __all__ = [
     "flaky",
     "timeout",
 ]
-

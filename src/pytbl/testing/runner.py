@@ -5,11 +5,11 @@
 # -------------------------------------------
 # Standard Library imports
 # -------------------------------------------
+import os
 import sys
 import unittest
-import os
 from pathlib import Path
-from typing import Union, Any
+from typing import Any, Union
 
 # -------------------------------------------
 # Type aliases

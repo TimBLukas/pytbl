@@ -30,21 +30,21 @@ It is an optional dependency — generation helpers work without it.
 """
 
 from .html_core_functions import (
-    # Reading & Parsing
-    read_html,
-    parse_html_string,
-    extract_text,
+    create_html_log,
     extract_links,
+    extract_text,
     # Generating HTML
     generate_html,
-    create_html_log,
-    tag,
-    table,
-    unordered_list,
     ordered_list,
+    parse_html_string,
+    # Reading & Parsing
+    read_html,
+    table,
+    tag,
+    unordered_list,
+    update_html,
     # Modifying & Writing
     write_html,
-    update_html,
 )
 
 __all__ = [

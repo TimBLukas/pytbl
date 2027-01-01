@@ -51,7 +51,9 @@ def confirm(message: str, *, default: bool = False) -> bool:
         print("Please answer yes or no.")
 
 
-def prompt_choice(message: str, choices: Sequence[str], *, default: str | None = None) -> str:
+def prompt_choice(
+    message: str, choices: Sequence[str], *, default: str | None = None
+) -> str:
     """Prompt the user to choose one predefined option."""
 
     options = list(choices)

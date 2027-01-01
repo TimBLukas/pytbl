@@ -106,7 +106,9 @@ def load_http_package():
     # Import pytbl.http against the fake ``requests`` modules, then put the
     # real ones (if any) back so other tests are unaffected.
     original = {name: sys.modules.get(name) for name in modules}
-    for name in [m for m in sys.modules if m == "pytbl.http" or m.startswith("pytbl.http.")]:
+    for name in [
+        m for m in sys.modules if m == "pytbl.http" or m.startswith("pytbl.http.")
+    ]:
         del sys.modules[name]
     try:
         sys.modules.update(modules)

@@ -1,27 +1,28 @@
 # ------------------------------------------
 # Library specific imports
 # ------------------------------------------
-from ...datatypes import PathLike
-from .._common import normalize_path as _normalize_path
-from .._common import file_signature as _file_signature
-
 # ------------------------------------------
 # Standard Library imports
 # ------------------------------------------
 import configparser
 import copy
 import json
-from pathlib import Path
-from typing import Dict, Any, Optional, Union, overload
 import time
 from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, Optional, Union, overload
+
+from ...datatypes import PathLike
+from .._common import file_signature as _file_signature
+from .._common import normalize_path as _normalize_path
 
 # ------------------------------------------
 # External Imports
 # ------------------------------------------
 
 try:
-    import yaml # PyYAML required for to_yaml()
+    import yaml  # PyYAML required for to_yaml()
+
     YAML_AVAILABLE = True
 
 except ImportError:
@@ -38,10 +39,11 @@ _CACHE_MTIME: tuple[int, int] | None = None  # (mtime_ns, size)
 
 
 # ------------------------------------------
-# Private Helper Functions 
+# Private Helper Functions
 # ------------------------------------------
 
-def _ensure_cache(path: PathLike, reload: bool=False) -> configparser.ConfigParser:
+
+def _ensure_cache(path: PathLike, reload: bool = False) -> configparser.ConfigParser:
     """
     Load or reload INI file into the global cache
 
@@ -50,10 +52,10 @@ def _ensure_cache(path: PathLike, reload: bool=False) -> configparser.ConfigPars
 
     Args:
         path: Path to the INI File
-    
+
     Returns:
         configparser.ConfigParser: Cached ConfigParser Object.
-    
+
     Raises:
         FileNotFoundError: If the file does not exist
         configparser.Error: If the INI file is malformed
@@ -100,6 +102,7 @@ def _validate_section_key(section: str, key: str) -> None:
     if not isinstance(key, str) or not key.strip():
         raise ValueError("Key name must be a non-empty String")
 
+
 def _write_config_to_file(parser: configparser.ConfigParser, path: PathLike) -> None:
     """
     Write a ConfigParser object to a file atomically (via temporary file).
@@ -112,7 +115,7 @@ def _write_config_to_file(parser: configparser.ConfigParser, path: PathLike) -> 
 
     target.parent.mkdir(parents=True, exist_ok=True)
 
-    with target.open('w', encoding='utf-8') as f:
+    with target.open("w", encoding="utf-8") as f:
         parser.write(f)
 
 
@@ -146,14 +149,14 @@ def read_ini(path: PathLike) -> configparser.ConfigParser:
 
 def read_ini_as_dict(path: PathLike) -> Dict[str, Dict[str, str]]:
     """
-    Read an INI file and return its content as a nested dictionary 
+    Read an INI file and return its content as a nested dictionary
 
     The dictionary structure: {section: {key: value, ...}, ...}
     All values are strings read from the file
 
     Args:
         path: Path to the INI File
-    
+
     Returns:
         dict: Nested dictionary representation
 
@@ -176,7 +179,7 @@ def write_ini(path: PathLike, data: Dict[str, Dict[str, str]]) -> None:
     Args:
         path: Destionation file path
         data: Dictionary to write
-    
+
     Raises:
         TypeError: If data is not a dictionary of dictionaries
         ValueError: If section or key names are invalid
@@ -191,9 +194,13 @@ def write_ini(path: PathLike, data: Dict[str, Dict[str, str]]) -> None:
     parser = configparser.ConfigParser()
     for section, values in data.items():
         if not isinstance(section, str):
-            raise TypeError(f"Section '{section}' must be a string, got {type(section).__name__}")
+            raise TypeError(
+                f"Section '{section}' must be a string, got {type(section).__name__}"
+            )
         if not isinstance(values, dict):
-            raise TypeError(f"Section '{section}' must contain a dictionary of key-value pairs")
+            raise TypeError(
+                f"Section '{section}' must contain a dictionary of key-value pairs"
+            )
 
         parser[section] = {str(k): str(v) for k, v in values.items()}
     _write_config_to_file(parser, path)
@@ -210,7 +217,7 @@ def get_ini_value(
     key: str,
     fallback: Any = None,
     *,
-    use_cache: bool = True
+    use_cache: bool = True,
 ) -> Any:
     """
     Get a single Value from an INI File, with an optional Fallback
@@ -246,18 +253,13 @@ def get_ini_value(
 
 
 def set_ini_value(
-    path: PathLike,
-    section: str,
-    key: str,
-    value: str,
-    *,
-    create_section: bool = True
+    path: PathLike, section: str, key: str, value: str, *, create_section: bool = True
 ) -> None:
     """
     Set a single value in an INI File and write back to disk
 
     The file is read into memory  (using the cache), the value is updated and then
-    the entire file is rewritten 
+    the entire file is rewritten
 
     Args:
         path: Path to the INI File
@@ -287,12 +289,13 @@ def set_ini_value(
             parser.add_section(section)
         else:
             raise configparser.NoSectionError(section)
-        
+
     parser.set(section, key, str(value))
     _write_config_to_file(parser, target)
 
+
 def flatten_ini(
-    path_or_parser: Union[PathLike, configparser.ConfigParser]
+    path_or_parser: Union[PathLike, configparser.ConfigParser],
 ) -> Dict[str, str]:
     """
     Flatten an INI File or Config Parser into a single dictionary with dotted keys
@@ -305,7 +308,7 @@ def flatten_ini(
 
     Returns:
         dict: Flattened dictionary with keys like "section.option"
-    
+
     Example:
         >>> flat = flatten_ini("settings.ini")
         >>> flat["database.host"]
@@ -325,24 +328,24 @@ def flatten_ini(
 
 
 def to_json(
-        ini_path: PathLike,
-        json_path: Optional[PathLike] = None,
-        *,
-        indent: int = 2,
+    ini_path: PathLike,
+    json_path: Optional[PathLike] = None,
+    *,
+    indent: int = 2,
 ) -> Optional[str]:
     """
     Convert and INI file to JSON.
 
     Args:
-        ini_path: Path to the input INI File 
+        ini_path: Path to the input INI File
         json_path: If provided, write JSON to this file, otherwise return JSON string
         indent: Number of spaces for pretty-printing (default = 2)
 
     Returns:
         if json_path is None, retursn the JSON string, otherwise returns Noen
-    
+
     Raises:
-        TypeError: If ini_path does not point to a valid INI    
+        TypeError: If ini_path does not point to a valid INI
 
     Example:
         >>> json_str = to_json("config.ini")
@@ -364,11 +367,11 @@ def to_yaml(
     ini_path: PathLike,
     yaml_path: Optional[PathLike] = None,
     *,
-    default_flow_style: bool = False
+    default_flow_style: bool = False,
 ) -> Optional[str]:
     """
     Convert an INI File to YAML
-    
+
     Requires the PyYAML library (install with `pip install pyyaml`)
 
     Args:
@@ -380,7 +383,7 @@ def to_yaml(
         if yaml_path is None, returns the YAML string, else returns None
 
     Raises:
-        ImportError: If PyYAML is not installed    
+        ImportError: If PyYAML is not installed
         TypeError: if ini_path does not point to a valid INI
 
     Example:
@@ -388,7 +391,9 @@ def to_yaml(
         >>> to_yaml("config.ini", "config.yaml")
     """
     if not YAML_AVAILABLE:
-        raise ImportError("PyYaml is required for to_yaml(). Install with pip install pyyaml")
+        raise ImportError(
+            "PyYaml is required for to_yaml(). Install with pip install pyyaml"
+        )
 
     data = read_ini_as_dict(ini_path)
     yaml_output = yaml.dump(data, default_flow_style=default_flow_style)
@@ -400,5 +405,3 @@ def to_yaml(
         return None
 
     return yaml_output
-    
-

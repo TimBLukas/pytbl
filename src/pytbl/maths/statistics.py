@@ -140,9 +140,7 @@ def correlation(x: List[Number], y: List[Number]) -> float:
     sy = stddev(y)
 
     if sx == 0 or sy == 0:
-        raise ValueError(
-            "correlation is undefined when one variable is constant"
-        )
+        raise ValueError("correlation is undefined when one variable is constant")
 
     return covariance(x, y) / (sx * sy)
 
@@ -193,10 +191,7 @@ def percentile(data: List[Number], p: float) -> float:
 
     weight = pos - lower
 
-    return (
-        values[lower] * (1 - weight)
-        + values[upper] * weight
-    )
+    return values[lower] * (1 - weight) + values[upper] * weight
 
 
 def quartiles(data: List[Number]) -> Tuple[float, float, float]:

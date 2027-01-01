@@ -39,24 +39,24 @@ Optional dependencies:
 """
 
 from .yaml_core_functions import (
-    # Reading & Writing
-    read_yaml,
-    write_yaml,
-    yaml_to_dict,
-    # Merging & Templating
-    merge_yaml,
-    yaml_template,
+    JINJA_AVAILABLE,
+    # Availability flags (useful for optional-dependency feature checks)
+    YAML_AVAILABLE,
     # Conversion — to YAML
     from_json,
     from_xml,
     from_yaml,
+    # Merging & Templating
+    merge_yaml,
+    # Reading & Writing
+    read_yaml,
     # Conversion — from YAML
     to_json,
     to_xml,
     to_yaml,
-    # Availability flags (useful for optional-dependency feature checks)
-    YAML_AVAILABLE,
-    JINJA_AVAILABLE,
+    write_yaml,
+    yaml_template,
+    yaml_to_dict,
 )
 
 __all__ = [

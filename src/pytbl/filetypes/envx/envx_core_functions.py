@@ -1,12 +1,11 @@
-import os
 import json
+import os
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from pathlib import Path
 from threading import Lock
 from typing import Any
-from collections.abc import Iterator, Mapping, Sequence, Callable
-from contextlib import contextmanager
 from urllib.parse import urlparse
-
 
 # ============================================================
 # Internal module cache
@@ -41,12 +40,14 @@ _FALSY_VALUES = {"0", "false", "f", "no", "n", "off"}
 # Exceptions
 # ============================================================
 
+
 class EnvNotFoundError(RuntimeError):
     """
     Raised when a required environment variable
     cannot be found.
     """
-    
+
+
 class EnvValidationError(ValueError):
     """
     Raised when environment configuration validation fails.
@@ -63,6 +64,7 @@ class EnvValidationError(ValueError):
 # ============================================================
 # Internal helper functions
 # ============================================================
+
 
 def _load_dotenv(path: str = ".env") -> dict[str, str]:
     """
@@ -135,9 +137,7 @@ def _ensure_cache_loaded() -> None:
     global _ENV_CACHE
 
     if _ENV_CACHE is None:
-
         with _ENV_LOCK:
-
             # Double-check pattern for thread safety
             if _ENV_CACHE is None:
                 _ENV_CACHE = _load_dotenv()
@@ -178,16 +178,13 @@ def _load_env_value(name: str) -> str:
     assert _ENV_CACHE is not None
 
     if name in _ENV_CACHE:
-
         value = _ENV_CACHE[name]
 
         os.environ.setdefault(name, value)
 
         return value
 
-    raise EnvNotFoundError(
-        f"Missing required environment variable: '{name}'"
-    )
+    raise EnvNotFoundError(f"Missing required environment variable: '{name}'")
 
 
 def _mask_value(value: str, visible_chars: int = 2) -> str:
@@ -340,9 +337,11 @@ def _parse_declared_type(
 
     raise ValueError(f"Unsupported schema type for '{key}': {declared_type!r}")
 
+
 # ============================================================
 # Public API
 # ============================================================
+
 
 def get(key: str, default: Any | None = None) -> Any:
     """
@@ -548,11 +547,7 @@ def as_dict(prefix: str | None = None) -> dict[str, str]:
     data.update(os.environ)
 
     if prefix is not None:
-        data = {
-            key: value
-            for key, value in data.items()
-            if key.startswith(prefix)
-        }
+        data = {key: value for key, value in data.items() if key.startswith(prefix)}
 
     return data
 
@@ -585,7 +580,6 @@ def save_env(path: str = ".env") -> None:
     lines: list[str] = []
 
     for key in sorted(data.keys()):
-
         value = str(data[key])
 
         # Quote values containing spaces
@@ -594,10 +588,7 @@ def save_env(path: str = ".env") -> None:
 
         lines.append(f"{key}={value}")
 
-    Path(path).write_text(
-        "\n".join(lines),
-        encoding="utf-8"
-    )
+    Path(path).write_text("\n".join(lines), encoding="utf-8")
 
 
 def reload_env(path: str = ".env") -> None:
@@ -954,12 +945,12 @@ def get_bool(key: str, default: bool | None = None) -> bool | None:
     if lowered in _FALSY_VALUES:
         return False
 
-    raise ValueError(
-        f"Environment variable '{key}' cannot be parsed as bool: {raw!r}"
-    )
+    raise ValueError(f"Environment variable '{key}' cannot be parsed as bool: {raw!r}")
 
 
-def get_list(key: str, sep: str = ",", default: list[str] | None = None) -> list[str] | None:
+def get_list(
+    key: str, sep: str = ",", default: list[str] | None = None
+) -> list[str] | None:
     """
     Read and parse an environment variable as a delimited string list.
 
@@ -1033,6 +1024,7 @@ def get_json(key: str, default: Any | None = None) -> Any:
         raise ValueError(
             f"Environment variable '{key}' cannot be parsed as JSON: {raw!r}"
         ) from exc
+
 
 def require_one_of(keys: Sequence[str]) -> tuple[str, str]:
     """

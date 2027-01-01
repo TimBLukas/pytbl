@@ -43,25 +43,25 @@ Optional dependency:
 """
 
 from .xml_core_functions import (
-    # Reading & Parsing
-    read_xml,
-    parse_xml_string,
-    read_xml_as_dict,
-    xpath_query,
-    # Writing & Creating
-    write_xml,
+    # Availability flag (useful for optional-dependency feature checks)
+    LXML_AVAILABLE,
+    append_child,
     create_xml,
     create_xml_file,
     # Modifying & Searching
     find_elements,
-    set_element_text,
-    append_child,
-    remove_elements,
     merge_xml,
+    parse_xml_string,
+    # Reading & Parsing
+    read_xml,
+    read_xml_as_dict,
+    remove_elements,
+    set_element_text,
     # Validation
     validate_xml_schema,
-    # Availability flag (useful for optional-dependency feature checks)
-    LXML_AVAILABLE,
+    # Writing & Creating
+    write_xml,
+    xpath_query,
 )
 
 __all__ = [

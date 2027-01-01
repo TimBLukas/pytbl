@@ -5,17 +5,17 @@ import copy
 import os
 import tempfile
 import xml.etree.ElementTree as ET
-from xml.dom.minidom import parseString as parse_minidom_string
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Union, Iterator, Callable
 from collections import defaultdict
+from pathlib import Path
+from typing import Any, Callable, Dict, Iterator, List, Optional, Union
+from xml.dom.minidom import parseString as parse_minidom_string
 
 # ------------------------------------------
 # Library specific imports
 # ------------------------------------------
 from ...datatypes import PathLike
-from .._common import normalize_path as _normalize_path
 from .._common import file_signature as _file_signature
+from .._common import normalize_path as _normalize_path
 
 # ------------------------------------------
 # External Imports (optional)

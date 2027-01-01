@@ -3,31 +3,30 @@
 # -----------------------------------------------------------
 # Standard Library imports
 # -----------------------------------------------------------
-import unittest
+import datetime
+import json
+import os
+import re
 import shutil
 import tempfile
-import json
-import re
-import os
 import time
-import datetime
-
+import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from typing import (
     Any,
-    Dict,
-    List,
-    Set,
-    Optional,
-    Union,
     Callable,
-    Type,
     ContextManager,
-    TypeVar,
+    Dict,
     Iterator,
+    List,
+    Optional,
+    Set,
+    Type,
+    TypeVar,
+    Union,
 )
-from contextlib import contextmanager
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 # -----------------------------------------------------------
 # Library specific imports
@@ -500,8 +499,8 @@ class BaseTestCase(unittest.TestCase):
             ...     print('Hello')
             ... self.assertEqual(output, 'Hello\\n')
         """
-        from io import StringIO
         import sys
+        from io import StringIO
 
         old_stdout = sys.stdout
         sys.stdout = StringIO()
@@ -513,8 +512,8 @@ class BaseTestCase(unittest.TestCase):
     @contextmanager
     def capture_stderr(self) -> Iterator[str]:
         """Same as `capture_stdout`, but for stderr."""
-        from io import StringIO
         import sys
+        from io import StringIO
 
         old_stderr = sys.stderr
         sys.stderr = StringIO()

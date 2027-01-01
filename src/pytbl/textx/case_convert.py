@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
-
 _ACRONYM_BOUNDARY = re.compile(r"([A-Z]+)([A-Z][a-z])")
 _CAMEL_BOUNDARY = re.compile(r"([a-z\d])([A-Z])")
 _NON_ALNUM = re.compile(r"[^\w]+", re.UNICODE)
@@ -82,4 +81,3 @@ sentence_case = to_sentence_case
 camel_to_snake = to_snake_case
 snake_to_camel = to_camel_case
 pascal_to_snake = to_snake_case
-

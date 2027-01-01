@@ -16,6 +16,7 @@ def _validate_non_negative(*values: Number) -> None:
 # Distance
 # ---------------------------------------------------------------------
 
+
 def distance(p1: Point2D, p2: Point2D) -> float:
     """Euclidean distance in 2D."""
     return math.hypot(p2[0] - p1[0], p2[1] - p1[1])
@@ -23,11 +24,7 @@ def distance(p1: Point2D, p2: Point2D) -> float:
 
 def distance_3d(p1: Point3D, p2: Point3D) -> float:
     """Euclidean distance in 3D."""
-    return math.sqrt(
-        (p2[0] - p1[0]) ** 2 +
-        (p2[1] - p1[1]) ** 2 +
-        (p2[2] - p1[2]) ** 2
-    )
+    return math.sqrt((p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2 + (p2[2] - p1[2]) ** 2)
 
 
 def midpoint(p1: Point2D, p2: Point2D) -> Point2D:
@@ -50,9 +47,10 @@ def slope(p1: Point2D, p2: Point2D) -> float:
 # Circle
 # ---------------------------------------------------------------------
 
+
 def circle_area(radius: Number) -> float:
     _validate_non_negative(radius)
-    return math.pi * radius ** 2
+    return math.pi * radius**2
 
 
 def circle_circumference(radius: Number) -> float:
@@ -63,6 +61,7 @@ def circle_circumference(radius: Number) -> float:
 # ---------------------------------------------------------------------
 # Rectangle
 # ---------------------------------------------------------------------
+
 
 def rectangle_area(width: Number, height: Number) -> float:
     _validate_non_negative(width, height)
@@ -82,6 +81,7 @@ def rectangle_diagonal(width: Number, height: Number) -> float:
 # ---------------------------------------------------------------------
 # Triangle
 # ---------------------------------------------------------------------
+
 
 def triangle_area(base: Number, height: Number) -> float:
     _validate_non_negative(base, height)
@@ -107,23 +107,25 @@ def triangle_area_heron(a: Number, b: Number, c: Number) -> float:
 # Sphere
 # ---------------------------------------------------------------------
 
+
 def sphere_volume(radius: Number) -> float:
     _validate_non_negative(radius)
-    return (4 / 3) * math.pi * radius ** 3
+    return (4 / 3) * math.pi * radius**3
 
 
 def sphere_surface_area(radius: Number) -> float:
     _validate_non_negative(radius)
-    return 4 * math.pi * radius ** 2
+    return 4 * math.pi * radius**2
 
 
 # ---------------------------------------------------------------------
 # Cylinder
 # ---------------------------------------------------------------------
 
+
 def cylinder_volume(radius: Number, height: Number) -> float:
     _validate_non_negative(radius, height)
-    return math.pi * radius ** 2 * height
+    return math.pi * radius**2 * height
 
 
 def cylinder_surface_area(radius: Number, height: Number) -> float:
@@ -135,14 +137,15 @@ def cylinder_surface_area(radius: Number, height: Number) -> float:
 # Cone
 # ---------------------------------------------------------------------
 
+
 def cone_volume(radius: Number, height: Number) -> float:
     _validate_non_negative(radius, height)
-    return math.pi * radius ** 2 * height / 3
+    return math.pi * radius**2 * height / 3
 
 
 def cone_surface_area(radius: Number, height: Number) -> float:
     _validate_non_negative(radius, height)
-    slant = math.sqrt(radius ** 2 + height ** 2)
+    slant = math.sqrt(radius**2 + height**2)
     return math.pi * radius * (radius + slant)
 
 
@@ -150,19 +153,21 @@ def cone_surface_area(radius: Number, height: Number) -> float:
 # Cube
 # ---------------------------------------------------------------------
 
+
 def cube_volume(side: Number) -> float:
     _validate_non_negative(side)
-    return side ** 3
+    return side**3
 
 
 def cube_surface_area(side: Number) -> float:
     _validate_non_negative(side)
-    return 6 * side ** 2
+    return 6 * side**2
 
 
 # ---------------------------------------------------------------------
 # Rectangular Prism
 # ---------------------------------------------------------------------
+
 
 def rectangular_prism_volume(
     length: Number,
@@ -180,16 +185,13 @@ def rectangular_prism_surface_area(
 ) -> float:
     _validate_non_negative(length, width, height)
 
-    return 2 * (
-        length * width +
-        length * height +
-        width * height
-    )
+    return 2 * (length * width + length * height + width * height)
 
 
 # ---------------------------------------------------------------------
 # Polygon
 # ---------------------------------------------------------------------
+
 
 def polygon_perimeter(points: List[Point2D]) -> float:
     """Perimeter of a closed polygon."""
@@ -199,10 +201,7 @@ def polygon_perimeter(points: List[Point2D]) -> float:
     total = 0.0
 
     for i in range(len(points)):
-        total += distance(
-            points[i],
-            points[(i + 1) % len(points)]
-        )
+        total += distance(points[i], points[(i + 1) % len(points)])
 
     return total
 

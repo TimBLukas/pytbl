@@ -32,8 +32,12 @@ class UIStyleTests(unittest.TestCase):
 
         with patch("pytbl.ui.style.ttk.Style", return_value=fake_style) as style_cls:
             self.assertEqual(style.get_entry_style("root", error=True), "Error.TEntry")
-            self.assertEqual(style.get_alert_style("root", "warning"), "Warning.Alert.TFrame")
-            self.assertEqual(style.get_sidebar_style("root", active=True), "Active.Sidebar.TButton")
+            self.assertEqual(
+                style.get_alert_style("root", "warning"), "Warning.Alert.TFrame"
+            )
+            self.assertEqual(
+                style.get_sidebar_style("root", active=True), "Active.Sidebar.TButton"
+            )
 
         self.assertEqual(style_cls.call_args_list[0].args[0], "root")
         self.assertEqual(style_cls.call_args_list[1].args[0], "root")
@@ -74,11 +78,16 @@ class UIStyleTests(unittest.TestCase):
 class UIButtonTests(unittest.TestCase):
     def test_create_button_applies_variant_style_and_dimensions(self):
         button_mock = Mock()
-        with patch.dict(
-            buttons._VARIANT_STYLE_GETTERS,
-            {buttons.ButtonVariant.SUCCESS: lambda parent: "Success.TButton"},
-            clear=False,
-        ), patch("pytbl.ui.buttons.ttk.Button", return_value=button_mock) as button_cls:
+        with (
+            patch.dict(
+                buttons._VARIANT_STYLE_GETTERS,
+                {buttons.ButtonVariant.SUCCESS: lambda parent: "Success.TButton"},
+                clear=False,
+            ),
+            patch(
+                "pytbl.ui.buttons.ttk.Button", return_value=button_mock
+            ) as button_cls,
+        ):
             command = Mock()
             result = buttons.create_button(
                 "parent",
@@ -103,9 +112,15 @@ class UIButtonTests(unittest.TestCase):
         var = FakeBooleanVar(value=False)
         callback = Mock()
 
-        with patch("pytbl.ui.buttons.tk.BooleanVar", return_value=var), patch(
-            "pytbl.ui.buttons.get_default_btn_style", return_value="Default.TButton"
-        ), patch("pytbl.ui.buttons.ttk.Button", return_value=button_mock) as button_cls:
+        with (
+            patch("pytbl.ui.buttons.tk.BooleanVar", return_value=var),
+            patch(
+                "pytbl.ui.buttons.get_default_btn_style", return_value="Default.TButton"
+            ),
+            patch(
+                "pytbl.ui.buttons.ttk.Button", return_value=button_mock
+            ) as button_cls,
+        ):
             toggle = buttons.create_toggle_button(
                 "parent", "On", "Off", initial=False, on_toggle=callback
             )
@@ -143,9 +158,12 @@ class UIContainerTests(unittest.TestCase):
     def test_modal_and_collapsible_factories_return_components(self):
         pane = object()
         overlay = object()
-        with patch("pytbl.ui.container.CollapsiblePane", return_value=pane) as pane_cls, patch(
-            "pytbl.ui.container.ModalOverlay", return_value=overlay
-        ) as overlay_cls:
+        with (
+            patch("pytbl.ui.container.CollapsiblePane", return_value=pane) as pane_cls,
+            patch(
+                "pytbl.ui.container.ModalOverlay", return_value=overlay
+            ) as overlay_cls,
+        ):
             self.assertIs(container.create_collapsible_pane("parent", "Title"), pane)
             self.assertIs(container.create_modal_overlay("root"), overlay)
 

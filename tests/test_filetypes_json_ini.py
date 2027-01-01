@@ -5,8 +5,8 @@ import importlib
 import json
 import tempfile
 import unittest
-from unittest import mock
 from pathlib import Path
+from unittest import mock
 
 jsonx = importlib.import_module("pytbl.filetypes.jsonx.json_core_functions")
 inix = importlib.import_module("pytbl.filetypes.inix.ini_core_functions")
@@ -33,7 +33,10 @@ class TestJsonHelpers(unittest.TestCase):
         self.assertEqual(jsonx.read_json(path), data)
 
         jsonx.append_json(path, {"active": True})
-        self.assertEqual(jsonx.read_json(path), [{"user": {"name": "Ada", "roles": ["admin", "editor"]}}, {"active": True}])
+        self.assertEqual(
+            jsonx.read_json(path),
+            [{"user": {"name": "Ada", "roles": ["admin", "editor"]}}, {"active": True}],
+        )
 
         array_path = self.root / "items.json"
         jsonx.write_json(array_path, {"items": [{"name": "a"}, {"name": "b"}]})
@@ -57,7 +60,10 @@ class TestJsonHelpers(unittest.TestCase):
         self.assertFalse(jsonx.validate_json('{"a": 1'))
 
         self.assertEqual(jsonx.minify_json('{"a": 1, "b": 2}'), '{"a":1,"b":2}')
-        self.assertEqual(jsonx.prettify_json('{"a":1,"b":2}', None, indent=2), '{\n  "a": 1,\n  "b": 2\n}')
+        self.assertEqual(
+            jsonx.prettify_json('{"a":1,"b":2}', None, indent=2),
+            '{\n  "a": 1,\n  "b": 2\n}',
+        )
 
     def test_tabular_and_tree_conversions(self) -> None:
         json_path = self.root / "rows.json"
@@ -142,7 +148,10 @@ class TestIniHelpers(unittest.TestCase):
         self.assertIsInstance(parser, configparser.ConfigParser)
         self.assertEqual(inix.read_ini_as_dict(path), data)
         self.assertEqual(inix.get_ini_value(path, "database", "host"), "localhost")
-        self.assertEqual(inix.get_ini_value(path, "missing", "value", fallback="fallback"), "fallback")
+        self.assertEqual(
+            inix.get_ini_value(path, "missing", "value", fallback="fallback"),
+            "fallback",
+        )
 
     @mock.patch.object(inix, "YAML_AVAILABLE", False)
     def test_update_flatten_and_exports(self) -> None:

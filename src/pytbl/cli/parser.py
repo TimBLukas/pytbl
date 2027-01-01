@@ -75,19 +75,29 @@ class CliApp:
     def add_argument(self, *flags: str, **kwargs: Any) -> None:
         self.parser.add_argument(*flags, **kwargs)
 
-    def add_common_arguments(self, *, config: bool = True, verbose: bool = True, quiet: bool = False) -> None:
+    def add_common_arguments(
+        self, *, config: bool = True, verbose: bool = True, quiet: bool = False
+    ) -> None:
         if config:
-            self.add_argument("--config", help="Path to a JSON, INI, TOML, or YAML config file.")
+            self.add_argument(
+                "--config", help="Path to a JSON, INI, TOML, or YAML config file."
+            )
         if verbose:
-            self.add_argument("--verbose", action="store_true", help="Enable verbose logging output.")
+            self.add_argument(
+                "--verbose", action="store_true", help="Enable verbose logging output."
+            )
         if quiet:
-            self.add_argument("--quiet", action="store_true", help="Suppress non-essential output.")
+            self.add_argument(
+                "--quiet", action="store_true", help="Suppress non-essential output."
+            )
 
     def add_command(self, command: Command) -> None:
         self.command_map[command.name] = command
         if self._command_parser is None:
             self._command_parser = self.parser.add_subparsers(dest="command")
-        subparser = self._command_parser.add_parser(command.name, help=command.description, description=command.description)
+        subparser = self._command_parser.add_parser(
+            command.name, help=command.description, description=command.description
+        )
         for argument in command.arguments:
             flags = tuple(argument.flags) or (f"--{argument.name}",)
             subparser.add_argument(*flags, **argument.to_argparse_kwargs())
@@ -123,6 +133,16 @@ def build_parser(
 def add_common_arguments(parser: argparse.ArgumentParser, **kwargs: Any) -> None:
     """Attach common CLI flags to an argparse parser."""
 
-    parser.add_argument("--config", help=kwargs.get("config_help", "Path to a config file."))
-    parser.add_argument("--verbose", action="store_true", help=kwargs.get("verbose_help", "Enable verbose output."))
-    parser.add_argument("--quiet", action="store_true", help=kwargs.get("quiet_help", "Suppress non-essential output."))
+    parser.add_argument(
+        "--config", help=kwargs.get("config_help", "Path to a config file.")
+    )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help=kwargs.get("verbose_help", "Enable verbose output."),
+    )
+    parser.add_argument(
+        "--quiet",
+        action="store_true",
+        help=kwargs.get("quiet_help", "Suppress non-essential output."),
+    )

@@ -8,8 +8,10 @@ package rather than repeating complex annotations.
 from pathlib import Path
 from pytbl.datatypes import Headers, JsonObject, PathLike
 
+
 def load_config(path: PathLike) -> JsonObject:
     return {"path": str(Path(path))}
+
 
 headers: Headers = {"Accept": "application/json"}
 ```

@@ -45,10 +45,14 @@ class TestCsvHelpers(unittest.TestCase):
             [{"name": "Ada", "age": 36}],
         )
         self.assertTrue(validate_csv(path, delimiter="\t", converters={"age": int}))
-        self.assertFalse(validate_csv(path, delimiter="\t", required_columns=("email",)))
+        self.assertFalse(
+            validate_csv(path, delimiter="\t", required_columns=("email",))
+        )
         invalid_path = self.root / "invalid.tsv"
         invalid_path.write_text("name\tage\nAda\tthirty-six\n", encoding="utf-8")
-        self.assertFalse(validate_csv(invalid_path, delimiter="\t", converters={"age": int}))
+        self.assertFalse(
+            validate_csv(invalid_path, delimiter="\t", converters={"age": int})
+        )
 
     def test_invalid_rows_and_empty_output(self) -> None:
         path = self.root / "invalid.csv"
