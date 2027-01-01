@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import reporting
+from pytbl import reporting
 
 
 class TestReportComponents(unittest.TestCase):
@@ -52,7 +52,9 @@ class TestRenderers(unittest.TestCase):
                 ]
             )
             .code("print('<value>')", language="python")
-            .ordered_list(["first", reporting.ListItem("second", [reporting.ListItem("nested")])])
+            .ordered_list(
+                ["first", reporting.ListItem("second", [reporting.ListItem("nested")])]
+            )
             .table(["Name", "Value"], [["x", "<y>"]], alignments=["left", "right"])
             .mermaid(reporting.Flowchart().node("start", "Start").edge("start", "end"))
         )
@@ -75,7 +77,7 @@ class TestRenderers(unittest.TestCase):
         self.assertIn("&lt;Report&gt;", output)
         self.assertIn("&lt;value&gt;", output)
         self.assertIn("<ol>", output)
-        self.assertIn('<table>', output)
+        self.assertIn("<table>", output)
         self.assertIn('<pre class="mermaid">', output)
 
     def test_render_and_write_helpers(self) -> None:
@@ -117,7 +119,9 @@ class TestMermaidDiagrams(unittest.TestCase):
         self.assertIn("api --> db", output)
 
     def test_other_diagram_types(self) -> None:
-        sequence = reporting.SequenceDiagram().participant("Client").participant("Server")
+        sequence = (
+            reporting.SequenceDiagram().participant("Client").participant("Server")
+        )
         sequence.message("Client", "Server", "Request")
         self.assertIn("Client->>Server: Request", sequence.render())
 
@@ -127,7 +131,11 @@ class TestMermaidDiagrams(unittest.TestCase):
         classes.relationship("Admin", "User")
         self.assertIn("class User", classes.render())
 
-        states = reporting.StateDiagram().state("Idle").transition("Idle", "Running", "start")
+        states = (
+            reporting.StateDiagram()
+            .state("Idle")
+            .transition("Idle", "Running", "start")
+        )
         self.assertIn("Idle --> Running : start", states.render())
 
         entities = reporting.ERDiagram().entity("User", [("int", "id")])

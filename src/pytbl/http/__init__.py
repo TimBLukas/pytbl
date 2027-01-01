@@ -1,0 +1,39 @@
+"""
+http – a HTTP client module with retries, hooks, and models
+
+Public API:
+    - HttpClient (main client)
+    - HttpClientConfig (configuration dataclass)
+    - HttpRequest, HttpResponse (data models)
+    - Exceptions: HTTPError, ConnectionError, TimeoutError, etc.
+"""
+
+from .client import HttpClient
+from .config import HttpClientConfig
+from .exceptions import (
+    ConnectionError,
+    HTTPError,
+    HTTPStatusError,
+    RequestError,
+    TimeoutError,
+    TooManyRedirectsError,
+    raise_for_status,
+)
+from .models import HttpRequest, HttpResponse
+
+__all__ = [
+    "HttpClient",
+    "HttpClientConfig",
+    "HttpRequest",
+    "HttpResponse",
+    "HTTPError",
+    "ConnectionError",
+    "TimeoutError",
+    "TooManyRedirectsError",
+    "RequestError",
+    "HTTPStatusError",
+    "raise_for_status",
+]
+
+__version__ = "0.0.1"
+__author__ = "TBL"

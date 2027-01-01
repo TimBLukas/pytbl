@@ -6,9 +6,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-jsonx = importlib.import_module("filetypes.jsonx.json_core_functions")
-inix = importlib.import_module("filetypes.inix.ini_core_functions")
+jsonx = importlib.import_module("pytbl.filetypes.jsonx.json_core_functions")
+inix = importlib.import_module("pytbl.filetypes.inix.ini_core_functions")
 
 
 class TestJsonHelpers(unittest.TestCase):
@@ -32,7 +33,10 @@ class TestJsonHelpers(unittest.TestCase):
         self.assertEqual(jsonx.read_json(path), data)
 
         jsonx.append_json(path, {"active": True})
-        self.assertEqual(jsonx.read_json(path), [{"user": {"name": "Ada", "roles": ["admin", "editor"]}}, {"active": True}])
+        self.assertEqual(
+            jsonx.read_json(path),
+            [{"user": {"name": "Ada", "roles": ["admin", "editor"]}}, {"active": True}],
+        )
 
         array_path = self.root / "items.json"
         jsonx.write_json(array_path, {"items": [{"name": "a"}, {"name": "b"}]})
@@ -56,7 +60,10 @@ class TestJsonHelpers(unittest.TestCase):
         self.assertFalse(jsonx.validate_json('{"a": 1'))
 
         self.assertEqual(jsonx.minify_json('{"a": 1, "b": 2}'), '{"a":1,"b":2}')
-        self.assertEqual(jsonx.prettify_json('{"a":1,"b":2}', None, indent=2), '{\n  "a": 1,\n  "b": 2\n}')
+        self.assertEqual(
+            jsonx.prettify_json('{"a":1,"b":2}', None, indent=2),
+            '{\n  "a": 1,\n  "b": 2\n}',
+        )
 
     def test_tabular_and_tree_conversions(self) -> None:
         json_path = self.root / "rows.json"
@@ -98,8 +105,21 @@ class TestJsonHelpers(unittest.TestCase):
             },
         )
 
+    def test_cached_read_returns_independent_copy(self) -> None:
+        path = self.root / "data.json"
+        jsonx.write_json(path, {"a": 1})
+
+        first = jsonx.read_json(path)
+        first["a"] = 999
+
+        self.assertEqual(jsonx.read_json(path), {"a": 1})
+
+    def test_normalize_path_rejects_non_paths(self) -> None:
+        with self.assertRaises(TypeError):
+            jsonx._normalize_path(None)
+
+    @mock.patch.object(jsonx, "YAML_AVAILABLE", False)
     def test_yaml_paths_raise_import_error(self) -> None:
-        self.assertFalse(jsonx.YAML_AVAILABLE)
         with self.assertRaises(ImportError):
             jsonx.json_to_yaml(self.root / "data.json")
         with self.assertRaises(ImportError):
@@ -128,8 +148,12 @@ class TestIniHelpers(unittest.TestCase):
         self.assertIsInstance(parser, configparser.ConfigParser)
         self.assertEqual(inix.read_ini_as_dict(path), data)
         self.assertEqual(inix.get_ini_value(path, "database", "host"), "localhost")
-        self.assertEqual(inix.get_ini_value(path, "missing", "value", fallback="fallback"), "fallback")
+        self.assertEqual(
+            inix.get_ini_value(path, "missing", "value", fallback="fallback"),
+            "fallback",
+        )
 
+    @mock.patch.object(inix, "YAML_AVAILABLE", False)
     def test_update_flatten_and_exports(self) -> None:
         path = self.root / "settings.ini"
         inix.write_ini(path, {"database": {"host": "localhost"}})
@@ -139,9 +163,16 @@ class TestIniHelpers(unittest.TestCase):
 
         json_text = inix.to_json(path)
         self.assertIn('"database"', json_text)
-        self.assertFalse(inix.YAML_AVAILABLE)
         with self.assertRaises(ImportError):
             inix.to_yaml(path)
+
+    def test_cached_read_returns_independent_copy(self) -> None:
+        path = self.root / "config.ini"
+        inix.write_ini(path, {"database": {"host": "localhost"}})
+
+        inix.read_ini(path)["database"]["host"] = "changed"
+
+        self.assertEqual(inix.get_ini_value(path, "database", "host"), "localhost")
 
     def test_ini_errors(self) -> None:
         path = self.root / "empty.ini"

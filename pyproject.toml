@@ -1,1 +1,57 @@
-license = { text = "GPL-3.0-or-later" }
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytbl"
+version = "0.0.1"
+description = "A personal library for stuff I got tired of doing again and again"
+readme = "USAGE.md"
+authors = [{ name = "TBL", email = "tim.b.lukas@gmail.com" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+# The datatypes module uses PEP 695 ``type`` aliases, which need Python 3.12.
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml"]
+html = ["beautifulsoup4"]
+xml = ["lxml"]
+http = ["requests"]
+templates = ["jinja2", "pyyaml"]
+all = ["pyyaml", "beautifulsoup4", "lxml", "requests", "jinja2"]
+dev = ["pytbl[all]", "pytest", "ruff", "pre-commit"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "demo/tests"]
+# The demo app lives at the repository root and is not part of the package.
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import sorting and bugbear. Type-hint modernisation
+# (UP) is left for the code-quality pass.
+select = ["E", "F", "W", "I", "B"]
+ignore = [
+    "E501",  # line length: the formatter handles code; long strings/docstrings are allowed
+    "B905",  # zip(strict=...): adding it would change behaviour of the maths helpers
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Package facades re-export submodules with star imports.
+"__init__.py" = ["F401", "F403", "F405"]
+"src/pytbl/reporting/md.py" = ["F401", "F403"]
+"src/pytbl/reporting/mmd.py" = ["F401", "F403"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pytbl", "demo"]

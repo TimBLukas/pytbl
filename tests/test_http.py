@@ -1,11 +1,10 @@
 """Tests for the HTTP client package."""
 
-import importlib.util
+import importlib
 import sys
 import types
 import unittest
 from dataclasses import dataclass
-from pathlib import Path
 
 
 class FakeRequestException(Exception):
@@ -71,9 +70,6 @@ class FakeSession:
 
 
 def load_http_package():
-    repo_root = Path(__file__).resolve().parents[1]
-    package_dir = repo_root / "http"
-
     requests_pkg = types.ModuleType("requests")
     adapters_pkg = types.ModuleType("requests.adapters")
     exceptions_pkg = types.ModuleType("requests.exceptions")
@@ -107,19 +103,16 @@ def load_http_package():
         "requests.packages.urllib3.util.retry": retry_pkg,
     }
 
-    spec = importlib.util.spec_from_file_location(
-        "pytbl_http",
-        package_dir / "__init__.py",
-        submodule_search_locations=[str(package_dir)],
-    )
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-
+    # Import pytbl.http against the fake ``requests`` modules, then put the
+    # real ones (if any) back so other tests are unaffected.
     original = {name: sys.modules.get(name) for name in modules}
+    for name in [
+        m for m in sys.modules if m == "pytbl.http" or m.startswith("pytbl.http.")
+    ]:
+        del sys.modules[name]
     try:
         sys.modules.update(modules)
-        sys.modules["pytbl_http"] = module
-        spec.loader.exec_module(module)
+        module = importlib.import_module("pytbl.http")
     finally:
         for name, value in original.items():
             if value is None:

@@ -23,8 +23,8 @@ python -m pip install -e .
 ```python
 from pathlib import Path
 
-from filetypes.jsonx import read_json, write_json
-from textx import slugify
+from pytbl.filetypes.jsonx import read_json, write_json
+from pytbl.textx import slugify
 
 path = Path("data.json")
 write_json(path, {"title": "A useful example", "items": [1, 2, 3]})
@@ -36,22 +36,23 @@ print(slugify(data["title"]))  # a-useful-example
 
 | Package | Purpose |
 | --- | --- |
-| `datatypes` | Reusable type aliases such as `PathLike`, `JsonValue`, and `Headers`. |
-| `cli` | CLI scaffolding for argument parsing, colored output, progress bars, config resolution, and prompts. |
-| `demo` | A working mini application that combines the library's modules in one workflow. |
-| `filetypes.jsonx` | JSON reading, writing, validation, formatting, and conversion. |
-| `filetypes.yamlx` | YAML reading, writing, merging, templating, and conversion. |
-| `filetypes.xmlx` | XML parsing, creation, querying, editing, and validation. |
-| `filetypes.htmlx` | HTML parsing, extraction, generation, and updates. |
-| `filetypes.inix` | INI parsing, editing, flattening, and conversion. |
-| `filetypes.csvx` | CSV reading, writing, dialect handling, and row validation. |
-| `filetypes.envx` | Environment variables, `.env` files, typed access, validation, and redaction. |
-| `maths` | Number theory, statistics, algebra, geometry, simulation, and matrix I/O. |
-| `textx` | Case conversion, slugs, wrapping, and lightweight tokenizers. |
-| `http` | A configurable `requests` client with retries and typed responses. |
-| `reporting` | Format-neutral documents rendered to Markdown, HTML, or Mermaid. |
-| `logging` | Cached logger configuration, rotation, and call tracing. |
-| `ui` | Tkinter/ttk buttons, widgets, containers, and styles. |
+| `pytbl.datatypes` | Reusable type aliases such as `PathLike`, `JsonValue`, and `Headers`. |
+| `pytbl.cli` | CLI scaffolding for argument parsing, colored output, progress bars, config resolution, and prompts. |
+| `pytbl.testing` | `unittest` helpers: `BaseTestCase` and decorators such as `retry` and `time_limit`. |
+| `demo/` | A working mini application that combines the library's modules (repository only, not installed). |
+| `pytbl.filetypes.jsonx` | JSON reading, writing, validation, formatting, and conversion. |
+| `pytbl.filetypes.yamlx` | YAML reading, writing, merging, templating, and conversion. |
+| `pytbl.filetypes.xmlx` | XML parsing, creation, querying, editing, and validation. |
+| `pytbl.filetypes.htmlx` | HTML parsing, extraction, generation, and updates. |
+| `pytbl.filetypes.inix` | INI parsing, editing, flattening, and conversion. |
+| `pytbl.filetypes.csvx` | CSV reading, writing, dialect handling, and row validation. |
+| `pytbl.filetypes.envx` | Environment variables, `.env` files, typed access, validation, and redaction. |
+| `pytbl.maths` | Number theory, statistics, algebra, geometry, simulation, and matrix I/O. |
+| `pytbl.textx` | Case conversion, slugs, wrapping, and lightweight tokenizers. |
+| `pytbl.http` | A configurable `requests` client with retries and typed responses. |
+| `pytbl.reporting` | Format-neutral documents rendered to Markdown, HTML, or Mermaid. |
+| `pytbl.logging` | Cached logger configuration, rotation, and call tracing. |
+| `pytbl.ui` | Tkinter/ttk buttons, widgets, containers, and styles. |
 
 Each package has a README with its public purpose and examples. The
 [USAGE guide](USAGE.md) covers installation guidance, dependency notes, and
@@ -60,26 +61,31 @@ package map.
 
 ## Optional dependencies
 
-Install the dependencies needed by the features you use:
+The core library needs only the standard library (Python 3.12+). Optional
+features are available as extras:
 
 ```bash
-python -m pip install pyyaml          # YAML and YAML conversions
-python -m pip install beautifulsoup4  # HTML parsing and updates
-python -m pip install lxml            # advanced XPath and XSD validation
-python -m pip install requests        # HTTP client
-python -m pip install jinja2          # YAML templates
+python -m pip install -e ".[yaml]"       # pyyaml: YAML and YAML conversions
+python -m pip install -e ".[html]"       # beautifulsoup4: HTML parsing and updates
+python -m pip install -e ".[xml]"        # lxml: advanced XPath and XSD validation
+python -m pip install -e ".[http]"       # requests: HTTP client
+python -m pip install -e ".[templates]"  # jinja2 + pyyaml: YAML templates
+python -m pip install -e ".[all]"        # everything above
 ```
-
-`pytest` is used by the repository's test suite. Tkinter is provided by most
+ Tkinter is provided by most
 Python distributions as an operating-system package rather than a PyPI
 dependency.
 
 ## Development
 
-Run the tests from the repository root:
+Install the development extras and run the tests from the repository root:
 
 ```bash
+python -m pip install -e ".[dev]"
 python -m pytest
 ```
+
+The library lives in `src/pytbl/`; the tests in `tests/` and `demo/tests/`
+run against the installed package.
 
 The project is licensed under GPL-3.0-or-later. See `LICENSE`.

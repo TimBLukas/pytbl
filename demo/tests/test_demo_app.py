@@ -1,11 +1,10 @@
 """Tests for the demo application in the demo/ package."""
 
-import os
 import tempfile
 import unittest
 from pathlib import Path
 
-from demo.app import build_report, build_demo_data, ensure_demo_data, summarise_records
+from demo.app import build_demo_data, build_report, ensure_demo_data, summarise_records
 
 
 class TestDemoApp(unittest.TestCase):
@@ -23,7 +22,9 @@ class TestDemoApp(unittest.TestCase):
         self.assertIn("top_category", summary)
 
     def test_report_contains_metrics(self) -> None:
-        report = build_report("Demo report", build_demo_data(), summarise_records(build_demo_data()))
+        report = build_report(
+            "Demo report", build_demo_data(), summarise_records(build_demo_data())
+        )
         self.assertEqual(report.title, "Demo report")
         self.assertGreater(len(report.components), 0)
 

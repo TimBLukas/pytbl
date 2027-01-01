@@ -1,7 +1,5 @@
 """Tests for the maths package."""
 
-import csv
-import json
 import math
 import random
 import tempfile
@@ -9,7 +7,15 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from maths import algebra, combinatorics, geometry, io, number_theory, simulation, statistics
+from pytbl.maths import (
+    algebra,
+    combinatorics,
+    geometry,
+    io,
+    number_theory,
+    simulation,
+    statistics,
+)
 
 
 class TestCombinatorics(unittest.TestCase):
@@ -96,15 +102,22 @@ class TestStatistics(unittest.TestCase):
         self.assertEqual(statistics.maximum(data), 4)
         self.assertEqual(statistics.data_range(data), 3)
         self.assertAlmostEqual(statistics.variance([1, 2, 3], sample=False), 2 / 3)
-        self.assertAlmostEqual(statistics.stddev([1, 2, 3], sample=False), math.sqrt(2 / 3))
-        self.assertAlmostEqual(statistics.covariance([1, 2, 3], [1, 2, 3], sample=False), 2 / 3)
+        self.assertAlmostEqual(
+            statistics.stddev([1, 2, 3], sample=False), math.sqrt(2 / 3)
+        )
+        self.assertAlmostEqual(
+            statistics.covariance([1, 2, 3], [1, 2, 3], sample=False), 2 / 3
+        )
         self.assertAlmostEqual(statistics.correlation([1, 2, 3], [1, 2, 3]), 1.0)
         self.assertAlmostEqual(statistics.geometric_mean([1, 4]), 2.0)
         self.assertAlmostEqual(statistics.harmonic_mean([1, 2, 4]), 12 / 7)
         self.assertEqual(statistics.percentile([1, 2, 3, 4], 50), 2.5)
         self.assertEqual(statistics.quartiles([1, 2, 3, 4]), (1.75, 2.5, 3.25))
         self.assertEqual(statistics.interquartile_range([1, 2, 3, 4]), 1.5)
-        self.assertAlmostEqual(statistics.coefficient_of_variation([1, 2, 3], sample=False), math.sqrt(2 / 3) / 2)
+        self.assertAlmostEqual(
+            statistics.coefficient_of_variation([1, 2, 3], sample=False),
+            math.sqrt(2 / 3) / 2,
+        )
         self.assertAlmostEqual(statistics.z_score(3, [1, 2, 3]), 1.0)
 
     def test_statistics_errors(self) -> None:
@@ -143,7 +156,9 @@ class TestGeometry(unittest.TestCase):
         self.assertAlmostEqual(geometry.cube_surface_area(3), 54)
         self.assertEqual(geometry.rectangular_prism_volume(2, 3, 4), 24)
         self.assertEqual(geometry.rectangular_prism_surface_area(2, 3, 4), 52)
-        self.assertAlmostEqual(geometry.polygon_perimeter([(0, 0), (4, 0), (4, 3)]), 12.0)
+        self.assertAlmostEqual(
+            geometry.polygon_perimeter([(0, 0), (4, 0), (4, 3)]), 12.0
+        )
         self.assertEqual(geometry.polygon_area([(0, 0), (4, 0), (4, 3)]), 6.0)
 
     def test_geometry_errors(self) -> None:

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from cli import (
+from pytbl.cli import (
     ArgumentSpec,
     CliApp,
     ProgressBar,
@@ -51,10 +51,12 @@ class TestCliParserHelpers(unittest.TestCase):
 
         app = CliApp("demo")
         app.add_command(
-            __import__("cli.parser", fromlist=["Command"]).Command(
+            __import__("pytbl.cli.parser", fromlist=["Command"]).Command(
                 name="greet",
                 description="Greet the user",
-                arguments=(ArgumentSpec(name="name", flags=("--name",), default="world"),),
+                arguments=(
+                    ArgumentSpec(name="name", flags=("--name",), default="world"),
+                ),
                 handler=greet,
             )
         )
@@ -77,9 +79,15 @@ class TestCliUtilities(unittest.TestCase):
     def test_load_config_file_and_environment_values(self) -> None:
         with tempfile.TemporaryDirectory() as tempdir:
             config_path = Path(tempdir) / "settings.json"
-            config_path.write_text(json.dumps({"verbose": False, "name": "base"}), encoding="utf-8")
-            with patch.dict(os.environ, {"APP_VERBOSE": "true", "APP_NAME": "from-env"}, clear=False):
-                config = load_config(config_path, defaults={"verbose": True}, env_prefix="APP_")
+            config_path.write_text(
+                json.dumps({"verbose": False, "name": "base"}), encoding="utf-8"
+            )
+            with patch.dict(
+                os.environ, {"APP_VERBOSE": "true", "APP_NAME": "from-env"}, clear=False
+            ):
+                config = load_config(
+                    config_path, defaults={"verbose": True}, env_prefix="APP_"
+                )
                 self.assertEqual(config["verbose"], "true")
                 self.assertEqual(config["name"], "from-env")
 
@@ -87,7 +95,9 @@ class TestCliUtilities(unittest.TestCase):
         with patch("builtins.input", side_effect=["alice", "yes", "prod"]):
             self.assertEqual(prompt("Name?"), "alice")
             self.assertTrue(confirm("Continue?", default=False))
-            self.assertEqual(prompt_choice("Pick a target", ["dev", "prod"], default="dev"), "prod")
+            self.assertEqual(
+                prompt_choice("Pick a target", ["dev", "prod"], default="dev"), "prod"
+            )
 
 
 if __name__ == "__main__":
