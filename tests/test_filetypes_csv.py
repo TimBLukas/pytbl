@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from filetypes.csvx import read_csv, validate_csv, write_csv
+from pytbl.filetypes.csvx import read_csv, validate_csv, write_csv
 
 
 class TestCsvHelpers(unittest.TestCase):

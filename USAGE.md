@@ -1,7 +1,7 @@
 # Using pytbl
 
 This file describes the imports `pytbl` supports and the conventions shared by the library.
-It is assumed you are running Python 3.10 or newer, there is no guaranteed compatibility
+It is assumed you are running Python 3.12 or newer, there is no guaranteed compatibility
 for older python versions.
 
 ## Documentation map
@@ -25,8 +25,12 @@ isolated in a virtual environment:
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install --upgrade pip
-python -m pip install .
+python -m pip install .            # core only (standard library)
+python -m pip install ".[all]"     # with every optional dependency
 ```
+
+Optional dependencies are available as extras: `yaml`, `html`, `xml`,
+`http`, `templates`, `all`, and `dev` (everything plus pytest).
 
 Optional integrations are intentionally imported by the modules that need
 them.
@@ -50,7 +54,7 @@ It helps standardize argument declarations, colored output, progress indicators,
 config discovery, and interactive prompts across projects.
 
 ```python
-from cli import ArgumentSpec, CliApp, colorize, load_config, prompt_choice
+from pytbl.cli import ArgumentSpec, CliApp, colorize, load_config, prompt_choice
 
 app = CliApp("demo", description="Example CLI")
 app.add_argument("--name", default="world", help="Name to greet")
@@ -86,8 +90,8 @@ atomically by default where supported.
 ```python
 from pathlib import Path
 
-from filetypes.jsonx import read_json, write_json, prettify_json
-from filetypes.inix import read_ini_as_dict
+from pytbl.filetypes.jsonx import read_json, write_json, prettify_json
+from pytbl.filetypes.inix import read_ini_as_dict
 
 config = Path("config.json")
 write_json(config, {"service": {"enabled": True}})
@@ -103,7 +107,7 @@ The matching entry points are available from `filetypes.yamlx`, `filetypes.xmlx`
 use `temporary({"DEBUG": "1"})` when an override must be scoped:
 
 ```python
-from filetypes.envx import get_bool, temporary
+from pytbl.filetypes.envx import get_bool, temporary
 
 with temporary({"DEBUG": "true"}):
     assert get_bool("DEBUG") is True
@@ -112,8 +116,8 @@ with temporary({"DEBUG": "true"}):
 ## Text and maths
 
 ```python
-from maths import mean, primes_up_to
-from textx import snake_case, slugify, wrap_text
+from pytbl.maths import mean, primes_up_to
+from pytbl.textx import snake_case, slugify, wrap_text
 
 assert snake_case("Release Candidate") == "release_candidate"
 print(slugify("Café menu"))              # cafe-menu
@@ -127,8 +131,8 @@ invalid data.
 Check the package READMEs for specialized geometry, matrix,
 statistics, and tokenizer examples.
 
-- textx [README](textx/README.md)
-- maths [README](maths/README.md)
+- textx [README](src/pytbl/textx/README.md)
+- maths [README](src/pytbl/maths/README.md)
 
 ## HTTP requests
 
@@ -136,7 +140,7 @@ statistics, and tokenizer examples.
 timeouts and retry behavior explicitly for production services:
 
 ```python
-from http import HttpClient, HttpClientConfig
+from pytbl.http import HttpClient, HttpClientConfig
 
 client = HttpClient(
     "https://api.example.com",
@@ -152,14 +156,14 @@ Catch the narrow exception types needed by your application rather than using a 
 
 For more details read the modules README file:
 
-- http [README](http/README.md)
+- http [README](src/pytbl/http/README.md)
 
 ## Reports
 
 Build a format-neutral report once and render it to Markdown or HTML:
 
 ```python
-from reporting import Heading, Paragraph, Report, render_to_string
+from pytbl.reporting import Heading, Paragraph, Report, render_to_string
 
 report = Report(
     title="Build report",
@@ -172,12 +176,12 @@ Use `write_report` or a renderer's `write` method to persist output.
 
 For more details read the modules README file:
 
-- reporting [README](reporting/README.md)
+- reporting [README](src/pytbl/reporting/README.md)
 
 ## Logging and UI
 
 ```python
-from logging import get_logger
+from pytbl.logging import get_logger
 
 logger = get_logger("my-app")
 logger.info("Application started")
@@ -190,21 +194,22 @@ UI creation requires a graphical display.
 
 For more details read the modules README file:
 
-- logging [README](logging/README.md)
-- ui[README](ui/README.md)
+- logging [README](src/pytbl/logging/README.md)
+- ui[README](src/pytbl/ui/README.md)
 
 ## Testing and project conventions
 
 Run the repository tests with:
 
 ```bash
+python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-Prefer public package imports (`from textx import slugify`) over imports from
-implementation files such as `textx.slugging`.
+Prefer public package imports (`from pytbl.textx import slugify`) over imports from
+implementation files such as `pytbl.textx.slugging`.
 Use `Path` objects, type annotations, narrow exception handling, and context managers for resources.
 
 For more details read the modules README file:
 
-- testing [README](tests/README.md)
+- testing [README](src/pytbl/testing/README.md)

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from maths import algebra, combinatorics, geometry, io, number_theory, simulation, statistics
+from pytbl.maths import algebra, combinatorics, geometry, io, number_theory, simulation, statistics
 
 
 class TestCombinatorics(unittest.TestCase):

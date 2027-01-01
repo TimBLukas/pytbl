@@ -3,12 +3,13 @@
 import importlib
 import tempfile
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-xmlx = importlib.import_module("filetypes.xmlx.xml_core_functions")
-htmlx = importlib.import_module("filetypes.htmlx.html_core_functions")
-yamlx = importlib.import_module("filetypes.yamlx.yaml_core_functions")
+xmlx = importlib.import_module("pytbl.filetypes.xmlx.xml_core_functions")
+htmlx = importlib.import_module("pytbl.filetypes.htmlx.html_core_functions")
+yamlx = importlib.import_module("pytbl.filetypes.yamlx.yaml_core_functions")
 
 
 class TestXmlHelpers(unittest.TestCase):
@@ -49,8 +50,8 @@ class TestXmlHelpers(unittest.TestCase):
         merged = xmlx.merge_xml(path, other)
         self.assertEqual(merged.getroot().find(".//extra").text, "value")
 
+    @mock.patch.object(xmlx, "LXML_AVAILABLE", False)
     def test_xml_validation_requires_lxml(self) -> None:
-        self.assertFalse(xmlx.LXML_AVAILABLE)
         with self.assertRaises(ImportError):
             xmlx.validate_xml_schema(self.root / "data.xml", self.root / "schema.xsd")
 
@@ -80,8 +81,8 @@ class TestHtmlHelpers(unittest.TestCase):
         htmlx.write_html(output, html)
         self.assertTrue(output.exists())
 
+    @mock.patch.object(htmlx, "BEAUTIFULSOUP_AVAILABLE", False)
     def test_html_reading_requires_beautifulsoup(self) -> None:
-        self.assertFalse(htmlx.BEAUTIFULSOUP_AVAILABLE)
         with self.assertRaises(ImportError):
             htmlx.read_html(self.root / "page.html")
         with self.assertRaises(ImportError):
@@ -97,9 +98,9 @@ class TestHtmlHelpers(unittest.TestCase):
 class TestYamlHelpers(unittest.TestCase):
     """Cover YAML dependency flags and failure paths."""
 
+    @mock.patch.object(yamlx, "YAML_AVAILABLE", False)
+    @mock.patch.object(yamlx, "JINJA_AVAILABLE", False)
     def test_yaml_imports_require_pyyaml(self) -> None:
-        self.assertFalse(yamlx.YAML_AVAILABLE)
-        self.assertFalse(yamlx.JINJA_AVAILABLE)
 
         with self.assertRaises(ImportError):
             yamlx.read_yaml("config.yaml")

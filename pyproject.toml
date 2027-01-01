@@ -1,1 +1,35 @@
-license = { text = "GPL-3.0-or-later" }
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytbl"
+version = "0.0.1"
+description = "A personal library for stuff I got tired of doing again and again"
+readme = "USAGE.md"
+authors = [{ name = "TBL", email = "tim.b.lukas@gmail.com" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+# The datatypes module uses PEP 695 ``type`` aliases, which need Python 3.12.
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml"]
+html = ["beautifulsoup4"]
+xml = ["lxml"]
+http = ["requests"]
+templates = ["jinja2", "pyyaml"]
+all = ["pyyaml", "beautifulsoup4", "lxml", "requests", "jinja2"]
+dev = ["pytbl[all]", "pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "demo/tests"]
+# The demo app lives at the repository root and is not part of the package.
+pythonpath = ["."]

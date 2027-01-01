@@ -6,14 +6,14 @@ import os
 from pathlib import Path
 from typing import Any, Iterable
 
-from cli import CliApp, colorize, load_config, prompt_choice
-from filetypes.envx import get_bool, temporary
-from filetypes.jsonx import read_json, write_json
-from logging import get_logger
-from maths import mean, median, stddev
-from reporting import Heading, Paragraph, Report, Table, render_to_string
-from textx import slugify, wrap_text
-from ui import (
+from pytbl.cli import CliApp, colorize, load_config, prompt_choice
+from pytbl.filetypes.envx import get_bool, temporary
+from pytbl.filetypes.jsonx import read_json, write_json
+from pytbl.logging import get_logger
+from pytbl.maths import mean, median, stddev
+from pytbl.reporting import Heading, Paragraph, Report, Table, render_to_string
+from pytbl.textx import slugify, wrap_text
+from pytbl.ui import (
     create_alert,
     create_badge,
     create_button,

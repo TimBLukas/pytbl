@@ -2,7 +2,7 @@
 
 import unittest
 
-import textx
+from pytbl import textx
 
 
 class TestCaseConversion(unittest.TestCase):

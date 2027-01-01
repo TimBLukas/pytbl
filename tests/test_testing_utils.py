@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from tests.base import BaseTestCase
-from tests import decorators, runner
+from pytbl.testing.base import BaseTestCase
+from pytbl.testing import decorators, runner
 
 
 class TestBaseTestCase(BaseTestCase):
@@ -96,7 +96,7 @@ class TestDecorators(unittest.TestCase):
 
         self.assertEqual(fast(), "ok")
 
-        with patch("tests.decorators.time.perf_counter", side_effect=[0.0, 2.0]):
+        with patch("pytbl.testing.decorators.time.perf_counter", side_effect=[0.0, 2.0]):
             @decorators.time_limit(1.0)
             def slow():
                 return "slow"

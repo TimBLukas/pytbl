@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from cli import (
+from pytbl.cli import (
     ArgumentSpec,
     CliApp,
     ProgressBar,
@@ -51,7 +51,7 @@ class TestCliParserHelpers(unittest.TestCase):
 
         app = CliApp("demo")
         app.add_command(
-            __import__("cli.parser", fromlist=["Command"]).Command(
+            __import__("pytbl.cli.parser", fromlist=["Command"]).Command(
                 name="greet",
                 description="Greet the user",
                 arguments=(ArgumentSpec(name="name", flags=("--name",), default="world"),),

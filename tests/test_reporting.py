@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import reporting
+from pytbl import reporting
 
 
 class TestReportComponents(unittest.TestCase):

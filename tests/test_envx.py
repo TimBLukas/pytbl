@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-envx = importlib.import_module("filetypes.envx.envx_core_functions")
+envx = importlib.import_module("pytbl.filetypes.envx.envx_core_functions")
 
 
 class TestEnvHelpers(unittest.TestCase):

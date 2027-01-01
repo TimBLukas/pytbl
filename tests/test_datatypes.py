@@ -2,7 +2,7 @@
 
 import unittest
 
-import datatypes
+from pytbl import datatypes
 
 
 class TestDatatypesPackage(unittest.TestCase):
